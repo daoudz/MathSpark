@@ -1,16 +1,19 @@
-# MathSpark — Playful Level-by-Level AI Math Adventure for Kids
+# MathSpark (ماث سبارك) — Playful Level-by-Level AI Math Adventure for Kids
 
-**MathSpark** is a colorful, tactile, single-file web application that helps children (ages 5–12) learn calculations and mathematical thinking **level by level**. Kids progress through **6 themed worlds and 18 structured levels** using interactive visual manipulatives alongside **Pip the Owl**, a friendly AI math coach that runs on **local micro models**, **in-browser WebGPU/Chrome AI**, **online cloud AI models**, or a **built-in zero-setup offline tutor**.
+🌐 **Live App**: https://daoudz.github.io/MathSpark/
+
+**MathSpark** is a colorful, tactile, single-file bilingual (**English & Arabic RTL**) web application that helps children (ages 5–12) learn calculations and mathematical thinking **level by level**. Kids progress through **6 themed worlds and 18 structured levels** using interactive visual manipulatives alongside **Pip the Owl (بيب)**, a friendly AI math coach that runs on **local micro models**, **in-browser WebGPU/Chrome AI**, **online cloud AI models**, or a **built-in zero-setup offline tutor**.
 
 ---
 
 ## Key Highlights
 
+- **Bilingual English & Arabic (`🌐 عربي / EN`)**: Instant 1-click language switch with full **Right-to-Left (RTL)** layout, LTR-isolated equations & number lines, Arabic-Indic digit (`٠-٩`) keyboard input support, Arabic speech read-aloud (`ar-SA`), and native Arabic hints, stories, and AI system prompts.
 - **Zero-Dependency, Single-File Web App**: Pure HTML, Vanilla CSS, and JavaScript — works offline straight from `index.html` or hosted on GitHub Pages / any static host.
 - **6 Worlds · 18 Progressive Levels**: Covers counting, making tens, place value, subtraction, number lines, multiplication arrays, equal-sharing division, remainders, fractions, number patterns, order of operations (PEMDAS Jr.), word stories, and adaptive review.
 - **Hands-On Visual Manipulatives**: Every level renders tailored interactive visuals (tap-to-count icons, ten-frames, animated SVG number lines, tens rods & ones cubes, colorful dot arrays, fair-sharing baskets, and SVG fraction pizzas).
-- **Flexible AI Tutor ("Pip the Owl")**:
-  - Works out of the box with a **Built-in Offline Pedagogical Engine**.
+- **Flexible AI Tutor ("Pip the Owl" / "بيب")**:
+  - Works out of the box with a **Built-in Offline Pedagogical Engine** (in both English and Arabic).
   - Connects to **local micro models** (Ollama, LM Studio, llama.cpp, Chrome Built-in Gemini Nano, or in-browser WebGPU via WebLLM).
   - Connects to **online cloud models** (Google Gemini, OpenAI, Anthropic Claude, OpenRouter, Groq, or any OpenAI-compatible endpoint).
   - Automatically falls back to the offline tutor if a local/online endpoint is unreachable so a child's learning session is never interrupted.

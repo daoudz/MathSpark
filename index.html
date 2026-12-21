@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MathSpark — Playful Level-by-Level AI Math Adventure for Kids</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FB8500'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23FFFDF7'/%3E%3Ccircle cx='24' cy='30' r='5' fill='%231E293B'/%3E%3Ccircle cx='40' cy='30' r='5' fill='%231E293B'/%3E%3Cpath d='M28 38 L32 44 L36 38 Z' fill='%23FB8500'/%3E%3C/svg%3E" />
-  <meta name="description" content="A colorful, tactile web app for children to learn math level by level with visual manipulatives and an interactive AI tutor powered by local micro models or online AI models." />
+  <meta name="description" content="A colorful, tactile bilingual (English & Arabic) web app for children to learn math level by level with visual manipulatives and an interactive AI tutor powered by local micro models or online AI models." />
   <style>
     * {
       box-sizing: border-box;
@@ -41,13 +41,17 @@
       --pink: #EC4899;
       --pink-deep: #BE185D;
 
-      font-family: ui-rounded, 'Nunito', 'Quicksand', 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: ui-rounded, 'Nunito', 'Quicksand', 'SF Pro Rounded', 'Tajawal', 'Cairo', 'Geeza Pro', 'Noto Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
       min-height: 100%;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Tajawal', 'Cairo', 'Geeza Pro', 'Noto Sans Arabic', 'Tahoma', ui-rounded, system-ui, sans-serif;
     }
 
     body.night-mode {
@@ -64,6 +68,12 @@
       color: var(--text-main);
     }
 
+    /* Keep mathematical expressions, number lines & URLs strictly LTR even in Arabic RTL UI */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
     .app-shell {
       min-height: 100%;
       background:
@@ -76,7 +86,7 @@
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 14px 18px 44px;
     }
@@ -118,10 +128,10 @@
     }
 
     .brand-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
 
     .brand-sub {
@@ -162,9 +172,7 @@
       background: rgba(255, 255, 255, 0.5);
     }
 
-    body.night-mode .nav-tab:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
+    body.night-mode .nav-tab:hover { background: rgba(255, 255, 255, 0.08); }
 
     .nav-tab.active {
       background: var(--bg-surface);
@@ -172,9 +180,7 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
 
-    body.night-mode .nav-tab.active {
-      color: #5EEAD4;
-    }
+    body.night-mode .nav-tab.active { color: #5EEAD4; }
 
     .topbar-right {
       display: flex;
@@ -190,23 +196,14 @@
       padding: 5px 10px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       background: var(--bg-subtle);
       border: 2px solid var(--border-soft);
       white-space: nowrap;
     }
 
-    .stat-pill.stars {
-      background: #FFF6D6;
-      border-color: #FCD34D;
-      color: #92400E;
-    }
-
-    .stat-pill.streak {
-      background: #FFECE8;
-      border-color: #FCA5A5;
-      color: #991B1B;
-    }
+    .stat-pill.stars { background: #FFF6D6; border-color: #FCD34D; color: #92400E; }
+    .stat-pill.streak { background: #FFECE8; border-color: #FCA5A5; color: #991B1B; }
 
     body.night-mode .stat-pill.stars {
       background: rgba(251, 191, 36, 0.18);
@@ -228,7 +225,7 @@
       border-radius: 999px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       border: 2px solid #99F6E4;
       background: #F0FDFA;
@@ -248,6 +245,34 @@
       box-shadow: 0 4px 12px rgba(46, 196, 182, 0.22);
     }
 
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      border: 2px solid #C4B5FD;
+      background: #F5F3FF;
+      color: #5B21B6;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      white-space: nowrap;
+    }
+
+    body.night-mode .lang-btn {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #DDD6FE;
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(131, 56, 236, 0.2);
+    }
+
     .status-dot {
       width: 9px;
       height: 9px;
@@ -260,28 +285,21 @@
     .status-dot.online { background: #8B5CF6; }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       border: 2px solid var(--border-soft);
       background: var(--bg-surface);
       color: var(--text-main);
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       transition: all 0.15s ease;
     }
 
-    .icon-btn:hover {
-      transform: translateY(-1px);
-      background: var(--bg-subtle);
-    }
-
-    .icon-btn.active {
-      border-color: var(--sky);
-      background: rgba(33, 158, 188, 0.14);
-    }
+    .icon-btn:hover { transform: translateY(-1px); background: var(--bg-subtle); }
+    .icon-btn.active { border-color: var(--sky); background: rgba(33, 158, 188, 0.14); }
 
     .btn-3d {
       display: inline-flex;
@@ -290,8 +308,8 @@
       gap: 8px;
       font-family: inherit;
       font-weight: 900;
-      font-size: 0.96rem;
-      padding: 12px 20px;
+      font-size: 0.94rem;
+      padding: 11px 18px;
       border-radius: 16px;
       border: none;
       cursor: pointer;
@@ -302,16 +320,8 @@
       user-select: none;
     }
 
-    .btn-3d:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 0 var(--leaf-deep);
-    }
-
-    .btn-3d:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--leaf-deep);
-    }
+    .btn-3d:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 6px 0 var(--leaf-deep); }
+    .btn-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--leaf-deep); }
 
     .btn-3d.sky { background: var(--sky); box-shadow: 0 5px 0 var(--sky-deep); }
     .btn-3d.sky:hover { box-shadow: 0 6px 0 var(--sky-deep); }
@@ -335,13 +345,10 @@
       border: 2px solid var(--border-soft);
       box-shadow: 0 4px 0 var(--border-soft);
     }
-    .btn-3d.soft:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--border-soft);
-    }
+    .btn-3d.soft:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border-soft); }
 
     .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .btn-sm { padding: 8px 14px; font-size: 0.85rem; border-radius: 12px; }
+    .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 12px; }
 
     .view { display: none; }
     .view.active { display: block; animation: fadeSlide 0.25s ease; }
@@ -370,7 +377,7 @@
     .hero-card::after {
       content: '';
       position: absolute;
-      right: -40px;
+      inset-inline-end: -40px;
       top: -40px;
       width: 200px;
       height: 200px;
@@ -401,17 +408,12 @@
     }
 
     .hero-title {
-      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
       font-weight: 900;
-      letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
 
-    .hero-desc {
-      font-size: 0.96rem;
-      opacity: 0.96;
-      font-weight: 600;
-    }
+    .hero-desc { font-size: 0.95rem; opacity: 0.96; font-weight: 600; }
 
     .hero-actions {
       display: flex;
@@ -454,7 +456,7 @@
       flex-shrink: 0;
     }
 
-    .world-name { font-size: 1.18rem; font-weight: 900; letter-spacing: -0.01em; }
+    .world-name { font-size: 1.16rem; font-weight: 900; }
     .world-sub { font-size: 0.86rem; color: var(--text-muted); font-weight: 700; }
 
     .world-progress-pill {
@@ -478,7 +480,7 @@
       border: 2px solid var(--border-soft);
       border-radius: 20px;
       padding: 16px;
-      text-align: left;
+      text-align: start;
       cursor: pointer;
       font-family: inherit;
       color: var(--text-main);
@@ -507,8 +509,6 @@
     .level-num {
       font-size: 0.78rem;
       font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       padding: 4px 10px;
       border-radius: 999px;
       color: #FFFFFF;
@@ -516,7 +516,7 @@
     }
 
     .level-stars { font-size: 1rem; letter-spacing: 2px; }
-    .level-name { font-size: 1.04rem; font-weight: 900; line-height: 1.25; }
+    .level-name { font-size: 1.04rem; font-weight: 900; line-height: 1.3; }
     .level-desc { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
 
     .level-example {
@@ -632,7 +632,8 @@
       color: var(--text-main);
       max-width: 540px;
       margin: 0 auto 10px;
-      line-height: 1.45;
+      line-height: 1.55;
+      padding-inline-end: 30px;
     }
 
     .problem-equation {
@@ -645,12 +646,14 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     .read-aloud-btn {
       position: absolute;
       top: 12px;
-      right: 12px;
+      inset-inline-end: 12px;
       width: 36px;
       height: 36px;
       border-radius: 12px;
@@ -679,7 +682,7 @@
       gap: 10px;
     }
 
-    .visual-caption { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); }
+    .visual-caption { font-size: 0.82rem; font-weight: 800; color: var(--text-muted); }
 
     .counters-row {
       display: flex;
@@ -687,6 +690,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
+      direction: ltr;
     }
 
     .counter-group {
@@ -729,7 +733,7 @@
       font-size: 1.2rem;
     }
 
-    .ten-frames-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .ten-frames-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; direction: ltr; }
 
     .ten-frame {
       display: grid;
@@ -760,6 +764,7 @@
       padding: 10px 14px;
       border-radius: 14px;
       background: var(--bg-subtle);
+      direction: ltr;
     }
 
     .array-dot {
@@ -779,11 +784,11 @@
       border-radius: 14px;
       background: rgba(236, 72, 153, 0.1);
       border: 2px solid rgba(236, 72, 153, 0.35);
-      min-width: 72px;
+      min-width: 76px;
       text-align: center;
     }
 
-    .basket-label { font-size: 0.72rem; font-weight: 900; color: var(--pink-deep); margin-bottom: 4px; }
+    .basket-label { font-size: 0.74rem; font-weight: 900; color: var(--pink-deep); margin-bottom: 4px; }
     body.night-mode .basket-label { color: #F9A8D4; }
 
     .place-value-wrap {
@@ -792,6 +797,7 @@
       align-items: flex-end;
       justify-content: center;
       gap: 18px;
+      direction: ltr;
     }
 
     .pv-block {
@@ -862,6 +868,7 @@
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+      direction: ltr;
     }
 
     .answer-field {
@@ -876,6 +883,7 @@
       background: var(--bg-input);
       color: var(--text-main);
       outline: none;
+      direction: ltr;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -904,6 +912,7 @@
       color: var(--text-main);
       box-shadow: 0 5px 0 var(--border-soft);
       cursor: pointer;
+      direction: ltr;
       transition: all 0.12s ease;
     }
 
@@ -917,6 +926,7 @@
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 14px;
+      direction: ltr;
     }
 
     @media (max-width: 520px) {
@@ -1004,7 +1014,7 @@
 
     .tutor-identity { display: flex; align-items: center; gap: 10px; }
     .tutor-avatar { width: 50px; height: 50px; flex-shrink: 0; }
-    .tutor-name { font-size: 1.05rem; font-weight: 900; line-height: 1.15; }
+    .tutor-name { font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
 
     .tutor-engine-label {
       font-size: 0.78rem;
@@ -1049,9 +1059,9 @@
     .chat-msg {
       padding: 11px 14px;
       border-radius: 18px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 650;
-      line-height: 1.48;
+      line-height: 1.55;
       max-width: 94%;
       white-space: pre-line;
       word-wrap: break-word;
@@ -1062,7 +1072,7 @@
       background: #F0F9FF;
       color: #0F172A;
       border: 1.5px solid #BAE6FD;
-      border-bottom-left-radius: 6px;
+      border-end-start-radius: 6px;
     }
 
     body.night-mode .chat-msg.tutor {
@@ -1076,7 +1086,7 @@
       background: linear-gradient(135deg, #FFB703, #FB8500);
       color: #2A1400;
       font-weight: 800;
-      border-bottom-right-radius: 6px;
+      border-end-end-radius: 6px;
     }
 
     .chat-msg .msg-meta {
@@ -1121,7 +1131,7 @@
     }
 
     .metric-label { font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin-bottom: 4px; }
-    .metric-val { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; }
+    .metric-val { font-size: 1.85rem; font-weight: 900; }
 
     .two-col-panel {
       display: grid;
@@ -1243,9 +1253,9 @@
       box-shadow: 0 4px 12px rgba(33, 158, 188, 0.16);
     }
 
-    .provider-icon { font-size: 1.45rem; display: block; margin-bottom: 4px; }
-    .provider-name { font-size: 0.82rem; font-weight: 900; display: block; }
-    .provider-tag { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+    .provider-icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+    .provider-name { font-size: 0.8rem; font-weight: 900; display: block; }
+    .provider-tag { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; }
 
     .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; }
@@ -1263,6 +1273,7 @@
       outline: none;
     }
 
+    .form-input.ltr-input { direction: ltr; text-align: left; }
     .form-input:focus, .form-select:focus { border-color: var(--sky); }
     .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 
@@ -1285,10 +1296,11 @@
       border: 1.5px solid var(--border-soft);
       border-radius: 14px;
       padding: 11px 13px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       font-weight: 700;
       margin-bottom: 12px;
+      line-height: 1.55;
     }
 
     .info-callout code {
@@ -1297,6 +1309,8 @@
       border-radius: 6px;
       font-size: 0.78rem;
       color: var(--text-main);
+      direction: ltr;
+      display: inline-block;
     }
 
     .test-result {
@@ -1325,9 +1339,9 @@
   <div class="app-shell">
     <div class="container">
       <header class="topbar">
-        <div class="brand" id="brand-home" title="Go to Adventure Map">
+        <div class="brand" id="brand-home">
           <div class="brand-logo" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
               <circle cx="32" cy="34" r="22" fill="#FFFDF7"/>
               <circle cx="24" cy="30" r="6" fill="#1E293B"/>
               <circle cx="40" cy="30" r="6" fill="#1E293B"/>
@@ -1339,8 +1353,8 @@
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">MathSpark</h1>
-            <div class="brand-sub">Level-by-Level AI Math Adventure</div>
+            <h1 class="brand-title" id="brand-title">MathSpark</h1>
+            <div class="brand-sub" id="brand-sub">Level-by-Level AI Math Adventure</div>
           </div>
         </div>
 
@@ -1351,15 +1365,16 @@
         </nav>
 
         <div class="topbar-right">
-          <div class="stat-pill stars" id="stat-stars" title="Total Stars">⭐ 0</div>
-          <div class="stat-pill streak" id="stat-streak" title="Current Streak">🔥 0</div>
-          <button class="model-chip" id="open-ai-hub" title="Configure Local Micro Model or Online AI Model">
+          <div class="stat-pill stars" id="stat-stars">⭐ 0</div>
+          <div class="stat-pill streak" id="stat-streak">🔥 0</div>
+          <button class="model-chip" id="open-ai-hub">
             <span class="status-dot" id="model-status-dot"></span>
             <span id="model-chip-label">Offline Tutor</span>
           </button>
-          <button class="icon-btn active" id="toggle-sound" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
-          <button class="icon-btn" id="toggle-voice" title="Toggle Read-Aloud Voice" aria-label="Toggle Read-Aloud Voice">🗣️</button>
-          <button class="icon-btn" id="toggle-theme" title="Toggle Day / Starlight Mode" aria-label="Toggle Theme">🌙</button>
+          <button class="lang-btn" id="toggle-lang" type="button" title="Switch Language / تغيير اللغة">🌐 عربي</button>
+          <button class="icon-btn active" id="toggle-sound" aria-label="Toggle Sound Effects">🔊</button>
+          <button class="icon-btn" id="toggle-voice" aria-label="Toggle Read-Aloud Voice">🗣️</button>
+          <button class="icon-btn" id="toggle-theme" aria-label="Toggle Theme">🌙</button>
         </div>
       </header>
 
@@ -1369,7 +1384,7 @@
             <div class="hero-mascot" id="hero-owl-slot" aria-hidden="true"></div>
             <div>
               <h2 class="hero-title" id="hero-greeting">Ready for a Math Adventure?</h2>
-              <p class="hero-desc">
+              <p class="hero-desc" id="hero-desc">
                 Climb through 6 colorful worlds and 18 fun levels! Tap visual blocks, pizza slices, and number lines — or chat with Pip using a local micro model or online AI!
               </p>
             </div>
@@ -1393,7 +1408,7 @@
               <div class="progress-track" aria-label="Level progress">
                 <div class="progress-fill" id="quest-progress-fill"></div>
               </div>
-              <span style="font-weight:900;font-size:0.88rem;" id="quest-counter">1 / 6</span>
+              <span style="font-weight:900;font-size:0.88rem;" class="math-ltr" id="quest-counter">1 / 6</span>
             </div>
 
             <div class="level-banner-meta">
@@ -1408,7 +1423,7 @@
             </div>
 
             <div class="problem-box" id="problem-box">
-              <button class="read-aloud-btn" id="btn-read-problem" title="Read problem aloud" type="button">🔊</button>
+              <button class="read-aloud-btn" id="btn-read-problem" type="button">🔊</button>
               <div class="problem-story hidden" id="problem-story"></div>
               <div class="problem-equation" id="problem-equation">3 + 4 = ?</div>
               <div class="visual-stage" id="visual-stage"></div>
@@ -1435,7 +1450,7 @@
               <div class="tutor-identity">
                 <div class="tutor-avatar" id="pip-avatar-slot"></div>
                 <div>
-                  <div class="tutor-name">Pip the Math Coach</div>
+                  <div class="tutor-name" id="tutor-name">Pip the Math Coach</div>
                   <div class="tutor-engine-label">
                     <span class="status-dot" id="tutor-dot"></span>
                     <span id="tutor-engine-text">Built-in Offline Tutor</span>
@@ -1446,10 +1461,10 @@
             </div>
 
             <div class="tutor-chips">
-              <button class="quick-chip" data-prompt="hint" type="button">💡 Give Hint</button>
-              <button class="quick-chip" data-prompt="steps" type="button">🪜 Show Steps</button>
-              <button class="quick-chip" data-prompt="story" type="button">🎨 Fun Story</button>
-              <button class="quick-chip" data-prompt="ai_problem" type="button">✨ AI Quest</button>
+              <button class="quick-chip" data-prompt="hint" id="chip-hint" type="button">💡 Give Hint</button>
+              <button class="quick-chip" data-prompt="steps" id="chip-steps" type="button">🪜 Show Steps</button>
+              <button class="quick-chip" data-prompt="story" id="chip-story" type="button">🎨 Fun Story</button>
+              <button class="quick-chip" data-prompt="ai_problem" id="chip-ai-problem" type="button">✨ AI Quest</button>
             </div>
 
             <div class="chat-log" id="chat-log" aria-live="polite"></div>
@@ -1468,7 +1483,7 @@
         <div class="two-col-panel">
           <div class="panel-card">
             <div class="panel-title">
-              <span>📊 Skill Mastery & Focus Areas</span>
+              <span id="lbl-mastery-title">📊 Skill Mastery & Focus Areas</span>
               <button class="btn-3d coral btn-sm" id="btn-progress-weak" type="button">🎯 Train Weakest</button>
             </div>
             <div id="skill-bars-container"></div>
@@ -1476,7 +1491,7 @@
 
           <div class="panel-card">
             <div class="panel-title">
-              <span>🏅 Earned Badges</span>
+              <span id="lbl-badges-title">🏅 Earned Badges</span>
             </div>
             <div class="badges-grid" id="badges-container"></div>
           </div>
@@ -1484,12 +1499,12 @@
 
         <div class="panel-card" style="margin-top:18px;">
           <div class="panel-title">
-            <span>👨‍👩‍👧 Parent & Teacher Controls</span>
+            <span id="lbl-parent-title">👨‍👩‍👧 Parent & Teacher Controls</span>
           </div>
           <div class="row-between">
             <label style="display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer;">
               <input type="checkbox" id="chk-unlock-all" style="width:18px;height:18px;accent-color:#219EBC;" />
-              Unlock all 18 levels immediately (great for exploring any grade level)
+              <span id="lbl-unlock-all-check">Unlock all 18 levels immediately (great for exploring any grade level)</span>
             </label>
             <button class="btn-3d soft btn-sm" id="btn-reset-progress" type="button">🗑️ Reset Progress</button>
           </div>
@@ -1498,12 +1513,13 @@
     </div>
   </div>
 
+  <!-- AI MODEL HUB MODAL -->
   <div class="modal-backdrop" id="modal-ai-hub" role="dialog" aria-modal="true" aria-labelledby="ai-hub-title">
     <div class="modal-box">
       <div class="modal-head">
         <div>
           <h2 class="modal-title" id="ai-hub-title">🤖 Connect AI Math Tutor</h2>
-          <div style="font-size:0.84rem;color:var(--text-muted);font-weight:700;">
+          <div id="ai-hub-sub" style="font-size:0.84rem;color:var(--text-muted);font-weight:700;">
             Use a local micro model on your computer/browser or connect an online AI model!
           </div>
         </div>
@@ -1513,49 +1529,43 @@
       <div class="provider-grid" id="provider-grid">
         <button class="provider-card selected" data-provider="offline" type="button">
           <span class="provider-icon">🦉</span>
-          <span class="provider-name">Built-in Offline</span>
-          <span class="provider-tag">Instant · Zero setup</span>
+          <span class="provider-name" id="prov-offline-name">Built-in Offline</span>
+          <span class="provider-tag" id="prov-offline-tag">Instant · Zero setup</span>
         </button>
         <button class="provider-card" data-provider="chrome_ai" type="button">
           <span class="provider-icon">⚡</span>
-          <span class="provider-name">Chrome Nano</span>
-          <span class="provider-tag">Built-in Browser AI</span>
+          <span class="provider-name" id="prov-chrome-name">Chrome Nano</span>
+          <span class="provider-tag" id="prov-chrome-tag">Built-in Browser AI</span>
         </button>
         <button class="provider-card" data-provider="local_server" type="button">
           <span class="provider-icon">💻</span>
-          <span class="provider-name">Local Server</span>
-          <span class="provider-tag">Ollama / LM Studio</span>
+          <span class="provider-name" id="prov-local-name">Local Server</span>
+          <span class="provider-tag" id="prov-local-tag">Ollama / LM Studio</span>
         </button>
         <button class="provider-card" data-provider="webllm" type="button">
           <span class="provider-icon">🧠</span>
-          <span class="provider-name">WebGPU Micro</span>
-          <span class="provider-tag">In-Browser LLM</span>
+          <span class="provider-name" id="prov-webllm-name">WebGPU Micro</span>
+          <span class="provider-tag" id="prov-webllm-tag">In-Browser LLM</span>
         </button>
         <button class="provider-card" data-provider="online" type="button">
           <span class="provider-icon">☁️</span>
-          <span class="provider-name">Online Model</span>
-          <span class="provider-tag">Gemini / OpenAI / Claude</span>
+          <span class="provider-name" id="prov-online-name">Online Model</span>
+          <span class="provider-tag" id="prov-online-tag">Gemini / OpenAI / Claude</span>
         </button>
       </div>
 
       <div id="cfg-offline" class="cfg-panel">
-        <div class="info-callout">
-          ✅ <strong>Built-in Pedagogical Engine Active!</strong> Works 100% offline with zero setup. Explains addition, ten-frames, regrouping, arrays, equal-sharing division, fractions, patterns, and order of operations step-by-step.
-        </div>
+        <div class="info-callout" id="offline-callout"></div>
       </div>
 
       <div id="cfg-chrome_ai" class="cfg-panel hidden">
-        <div class="info-callout" id="chrome-ai-status-box">
-          Checking browser support for on-device Gemini Nano (<code>LanguageModel</code> / <code>window.ai</code>)...
-        </div>
+        <div class="info-callout" id="chrome-ai-status-box"></div>
       </div>
 
       <div id="cfg-local_server" class="cfg-panel hidden">
-        <div class="info-callout">
-          Connect any local micro model server running on your computer! For Ollama in a browser, start it with <code>OLLAMA_ORIGINS="*" ollama serve</code>.
-        </div>
+        <div class="info-callout" id="local-callout"></div>
         <div class="form-group">
-          <label class="form-label">Quick Local Presets</label>
+          <label class="form-label" id="lbl-local-presets">Quick Local Presets</label>
           <div class="preset-pills">
             <button class="preset-pill" type="button" data-local-preset="ollama">Ollama (:11434)</button>
             <button class="preset-pill" type="button" data-local-preset="lmstudio">LM Studio (:1234)</button>
@@ -1563,15 +1573,15 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="input-local-url">Server Base URL</label>
-          <input class="form-input" id="input-local-url" type="url" placeholder="http://localhost:11434" />
+          <label class="form-label" for="input-local-url" id="lbl-local-url">Server Base URL</label>
+          <input class="form-input ltr-input" id="input-local-url" type="url" placeholder="http://localhost:11434" />
         </div>
         <div class="form-group">
           <div class="row-between" style="margin-bottom:5px;">
-            <label class="form-label" for="input-local-model" style="margin-bottom:0;">Micro Model Name</label>
+            <label class="form-label" for="input-local-model" id="lbl-local-model" style="margin-bottom:0;">Micro Model Name</label>
             <button class="preset-pill" id="btn-detect-local" type="button">🔍 Detect Installed Models</button>
           </div>
-          <input class="form-input" id="input-local-model" type="text" placeholder="qwen2.5:0.5b" />
+          <input class="form-input ltr-input" id="input-local-model" type="text" placeholder="qwen2.5:0.5b" />
           <div class="preset-pills" id="local-model-suggestions">
             <button class="preset-pill" type="button" data-model-pick="qwen2.5:0.5b">qwen2.5:0.5b</button>
             <button class="preset-pill" type="button" data-model-pick="qwen2.5:1.5b">qwen2.5:1.5b</button>
@@ -1584,15 +1594,13 @@
       </div>
 
       <div id="cfg-webllm" class="cfg-panel hidden">
-        <div class="info-callout">
-          Runs a quantized micro model directly in your browser using <strong>WebGPU</strong> (no server needed!). Note: Requires WebGPU and opening MathSpark locally or on a normal web host (sandboxed preview iframes may block external module downloads).
-        </div>
+        <div class="info-callout" id="webllm-callout"></div>
         <div class="form-group">
-          <label class="form-label" for="select-webllm-model">In-Browser Micro Model</label>
+          <label class="form-label" for="select-webllm-model" id="lbl-webllm-model">In-Browser Micro Model</label>
           <select class="form-select" id="select-webllm-model">
-            <option value="SmolLM2-360M-Instruct-q4f16_1-MLC">SmolLM2 360M (~250 MB · Ultra Fast)</option>
-            <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5 0.5B (~380 MB · Great at Math)</option>
-            <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (~700 MB · Friendly Tutor)</option>
+            <option value="SmolLM2-360M-Instruct-q4f16_1-MLC">SmolLM2 360M (~250 MB)</option>
+            <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5 0.5B (~380 MB)</option>
+            <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (~700 MB)</option>
           </select>
         </div>
         <div class="row-gap" style="margin-bottom:10px;">
@@ -1603,47 +1611,47 @@
 
       <div id="cfg-online" class="cfg-panel hidden">
         <div class="form-group">
-          <label class="form-label">Online AI Provider</label>
+          <label class="form-label" id="lbl-online-provider">Online AI Provider</label>
           <div class="preset-pills">
             <button class="preset-pill" type="button" data-online-preset="gemini">Google Gemini</button>
             <button class="preset-pill" type="button" data-online-preset="openai">OpenAI</button>
             <button class="preset-pill" type="button" data-online-preset="anthropic">Anthropic Claude</button>
             <button class="preset-pill" type="button" data-online-preset="openrouter">OpenRouter</button>
             <button class="preset-pill" type="button" data-online-preset="groq">Groq</button>
-            <button class="preset-pill" type="button" data-online-preset="custom">Custom OpenAI API</button>
+            <button class="preset-pill" type="button" data-online-preset="custom" id="btn-online-custom">Custom OpenAI API</button>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="input-online-endpoint">API Endpoint URL</label>
-          <input class="form-input" id="input-online-endpoint" type="url" placeholder="https://generativelanguage.googleapis.com/v1beta/models/" />
+          <label class="form-label" for="input-online-endpoint" id="lbl-online-endpoint">API Endpoint URL</label>
+          <input class="form-input ltr-input" id="input-online-endpoint" type="url" placeholder="https://generativelanguage.googleapis.com/v1beta/models/" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="input-online-model">Model ID</label>
-          <input class="form-input" id="input-online-model" type="text" placeholder="gemini-2.5-flash" />
+          <label class="form-label" for="input-online-model" id="lbl-online-model">Model ID</label>
+          <input class="form-input ltr-input" id="input-online-model" type="text" placeholder="gemini-2.5-flash" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="input-online-key">API Key (stored only in this browser's localStorage)</label>
-          <input class="form-input" id="input-online-key" type="password" placeholder="Paste your API key..." autocomplete="off" />
+          <label class="form-label" for="input-online-key" id="lbl-online-key">API Key (stored only in this browser's localStorage)</label>
+          <input class="form-input ltr-input" id="input-online-key" type="password" placeholder="Paste your API key..." autocomplete="off" />
         </div>
       </div>
 
       <div style="border-top:2px solid var(--border-soft);padding-top:14px;margin-top:12px;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
           <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" for="select-age">Child Age Group</label>
+            <label class="form-label" for="select-age" id="lbl-age">Child Age Group</label>
             <select class="form-select" id="select-age">
-              <option value="5-6">Ages 5–6 (Early Counters)</option>
-              <option value="7-8" selected>Ages 7–8 (Growing Solvers)</option>
-              <option value="9-10">Ages 9–10 (Math Explorers)</option>
-              <option value="11-12">Ages 11–12 (Math Champions)</option>
+              <option value="5-6" id="opt-age-5">Ages 5–6 (Early Counters)</option>
+              <option value="7-8" id="opt-age-7" selected>Ages 7–8 (Growing Solvers)</option>
+              <option value="9-10" id="opt-age-9">Ages 9–10 (Math Explorers)</option>
+              <option value="11-12" id="opt-age-11">Ages 11–12 (Math Champions)</option>
             </select>
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" for="select-style">Teaching Style</label>
+            <label class="form-label" for="select-style" id="lbl-style">Teaching Style</label>
             <select class="form-select" id="select-style">
-              <option value="socratic" selected>Gentle Hints First (Socratic)</option>
-              <option value="steps">Clear Step-by-Step Coach</option>
-              <option value="story">Playful Storyteller</option>
+              <option value="socratic" id="opt-style-soc" selected>Gentle Hints First (Socratic)</option>
+              <option value="steps" id="opt-style-steps">Clear Step-by-Step Coach</option>
+              <option value="story" id="opt-style-story">Playful Storyteller</option>
             </select>
           </div>
         </div>
@@ -1661,6 +1669,7 @@
     </div>
   </div>
 
+  <!-- LEVEL COMPLETE MODAL -->
   <div class="modal-backdrop" id="modal-complete" role="dialog" aria-modal="true" aria-labelledby="complete-title">
     <div class="modal-box" style="max-width:460px;text-align:center;">
       <div id="complete-owl-slot" style="width:96px;height:96px;margin:0 auto 6px;"></div>
@@ -1686,6 +1695,320 @@
         [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
+    };
+
+    /* ================================================================
+       BILINGUAL I18N DICTIONARY (English & Modern Standard Arabic)
+       ================================================================ */
+    const I18N = {
+      en: {
+        pageTitle: 'MathSpark — Playful Level-by-Level AI Math Adventure for Kids',
+        brandTitle: 'MathSpark',
+        brandSub: 'Level-by-Level AI Math Adventure',
+        tabMap: '🗺️ Worlds',
+        tabPlay: '🎮 Play Quest',
+        tabProgress: '🏆 Progress',
+        langSwitch: '🌐 عربي',
+        heroTitle: 'Ready for a Math Adventure?',
+        heroDesc: 'Climb through 6 colorful worlds and 18 fun levels! Tap visual blocks, pizza slices, and number lines — or chat with Pip using a local micro model or online AI!',
+        playLevel: (n) => `▶ Play Level ${n}`,
+        practiceWeak: '🎯 Practice Weak Spots',
+        unlockAllBtn: '🔓 Unlock All 18',
+        lockStepsBtn: '🔒 Step-by-Step Lock',
+        connectAI: '🤖 Connect AI Model',
+        starsOf9: (n) => `⭐ ${n} / 9 Stars`,
+        levelNum: (n) => `Level ${n}`,
+        playArrow: 'Play →',
+        unlockPrev: 'Unlock previous',
+        backWorlds: '← Worlds',
+        modeChoices: 'Bubbles',
+        modeKeypad: 'Keypad',
+        visualsOn: '👀 Visuals: ON',
+        visualsOff: '👀 Visuals: OFF',
+        checkAnswer: '✨ Check Answer!',
+        nextBtn: 'Next →',
+        tutorName: 'Pip the Math Coach',
+        modelBtn: '⚙️ Model',
+        chipHint: '💡 Give Hint',
+        chipSteps: '🪜 Show Steps',
+        chipStory: '🎨 Fun Story',
+        chipAI: '✨ AI Quest',
+        chatPlaceholder: 'Ask Pip a math question...',
+        sendBtn: 'Send',
+        masteryTitle: '📊 Skill Mastery & Focus Areas',
+        trainWeakest: '🎯 Train Weakest',
+        badgesTitle: '🏅 Earned Badges',
+        parentTitle: '👨‍👩‍👧 Parent & Teacher Controls',
+        unlockAllCheck: 'Unlock all 18 levels immediately (great for exploring any grade level)',
+        resetProgress: '🗑️ Reset Progress',
+        resetConfirm: 'Reset all stars, streaks, and badges? (Your AI model settings will stay saved.)',
+        metricStars: 'Total Stars Earned',
+        metricSolved: 'Problems Solved',
+        metricAcc: 'Accuracy Rate',
+        metricStreak: 'Best Streak & Levels',
+        notStarted: 'Not started yet',
+        needsPractice: 'Needs a little practice',
+        masteryPct: (p) => `${p}% mastery`,
+        aiHubTitle: '🤖 Connect AI Math Tutor',
+        aiHubSub: 'Use a local micro model on your computer/browser or connect an online AI model!',
+        provOfflineName: 'Built-in Offline', provOfflineTag: 'Instant · Zero setup',
+        provChromeName: 'Chrome Nano', provChromeTag: 'Built-in Browser AI',
+        provLocalName: 'Local Server', provLocalTag: 'Ollama / LM Studio',
+        provWebllmName: 'WebGPU Micro', provWebllmTag: 'In-Browser LLM',
+        provOnlineName: 'Online Model', provOnlineTag: 'Gemini / OpenAI / Claude',
+        offlineCallout: '✅ <strong>Built-in Pedagogical Engine Active!</strong> Works 100% offline with zero setup. Explains addition, ten-frames, regrouping, arrays, equal-sharing division, fractions, patterns, and order of operations step-by-step.',
+        localCallout: 'Connect any local micro model server running on your computer! For Ollama in a browser, start it with <code>OLLAMA_ORIGINS="*" ollama serve</code>.',
+        localPresets: 'Quick Local Presets',
+        localUrl: 'Server Base URL',
+        localModel: 'Micro Model Name',
+        detectLocal: '🔍 Detect Installed Models',
+        webllmCallout: 'Runs a quantized micro model directly in your browser using <strong>WebGPU</strong> (no server needed!). Requires WebGPU in Chrome/Edge desktop.',
+        webllmModel: 'In-Browser Micro Model',
+        loadWebllm: '⬇️ Load Micro Model in Browser',
+        onlineProvider: 'Online AI Provider',
+        onlineCustom: 'Custom OpenAI API',
+        onlineEndpoint: 'API Endpoint URL',
+        onlineModel: 'Model ID',
+        onlineKey: "API Key (stored only in this browser's localStorage)",
+        onlineKeyPlaceholder: 'Paste your API key...',
+        ageLabel: 'Child Age Group',
+        age5: 'Ages 5–6 (Early Counters)',
+        age7: 'Ages 7–8 (Growing Solvers)',
+        age9: 'Ages 9–10 (Math Explorers)',
+        age11: 'Ages 11–12 (Math Champions)',
+        styleLabel: 'Teaching Style',
+        styleSoc: 'Gentle Hints First (Socratic)',
+        styleSteps: 'Clear Step-by-Step Coach',
+        styleStory: 'Playful Storyteller',
+        testConn: '🔌 Test Connection',
+        closeBtn: 'Close',
+        saveActivate: '✅ Save & Activate',
+        completeMap: '🗺️ Worlds',
+        completeReplay: '🔄 Replay',
+        completeNext: 'Next Level →',
+        focusQuestDone: 'Focus Quest Complete!',
+        levelDone: (n) => `Level ${n} Complete!`,
+        perfectSummary: 'Perfect score! Every single calculation was right on the first try!',
+        effortSummary: (n) => `Awesome effort! You solved all ${n} math challenges and grew even stronger!`,
+        focusTag: (b) => `🎯 Focus Practice · ${b}`,
+        levelTag: (id, name) => `Level ${id} · ${name}`,
+        welcomeWeak: (b) => `🎯 Smart Practice Mode! Let's strengthen ${b} together — you've got this!`,
+        welcomeLevel: (id, name) => `🦉 Welcome to Level ${id}: ${name}! I'm Pip, your math coach. Tap "💡 Give Hint" or ask me anything anytime!`,
+        praises: ['🌟 Woohoo! Spot on!', '🚀 Boom! You nailed it!', '🎉 Brilliant math thinking!', '🦉 Hoot-hoot! Super smart!', '✨ Spark-tastic answer!'],
+        retryBanner: 'Almost! Give it another try — Pip just shared a helpful clue!',
+        autoCluePrefix: 'Nice try! 💪 ',
+        autoClueMeta: 'Auto Clue',
+        systemMeta: 'System',
+        switchedBrain: (label) => `🤖 Switched AI brain to ${label}! Ask me anything!`,
+        storyQuestAsked: '✨ Give me a fun story quest!',
+        storyQuestReply: `Ta-da! Here's a special story puzzle just for you!`,
+        chipAskHint: '💡 Give me a hint!',
+        chipAskSteps: '🪜 Show me the steps!',
+        chipAskStory: '🎨 Tell me a fun story!',
+        voiceOnMsg: 'Voice helper is on!',
+        providerOffline: 'Offline Tutor',
+        providerChrome: 'Chrome Nano',
+        providerLocal: (m) => `Local · ${m || 'Micro'}`,
+        providerWebgpu: (m) => `WebGPU · ${(m || 'Micro').split('-')[0]}`,
+        providerCloud: (m) => `Cloud · ${m || 'AI'}`,
+        offlineBackup: 'Offline Backup',
+        offlineStoryMaker: 'Offline Story Maker',
+        visThink: 'Think it through step by step — ask Pip for a hint anytime!',
+        visTapCount: (icon, c) => c === 0 ? `👆 Tap each ${icon} to count them all! (Counted: 0)` : `👆 Counted so far: ${c}`,
+        visTenFrames: (a, b) => `🔵 ${a} blue dots + 🟠 ${b} orange dots — notice how the first frame makes 10!`,
+        visSub: (a, b, icon) => `Start with ${a}, cross out ${b} — count the ${icon} left!`,
+        visNumLine: (s, step) => `🦘 Start at ${s} and hop back ${step} steps!`,
+        visPlaceVal: (n, t, o) => `${n}: ${t} tens, ${o} ones`,
+        visPlaceLegend: 'Tall blue rods = 10 · Small gold cubes = 1',
+        visArray: (r, c) => `${r} rows of ${c} — try skip-counting by ${c}!`,
+        visSplitTag: 'Split Trick!',
+        visSplitCap: (a, p1, p2) => `Break ${a} into ${p1} + ${p2} to make multiplying super easy!`,
+        visBasket: (g) => `Basket ${g}`,
+        visLeftover: 'Leftover (R)',
+        visShareCap: (t, icon, g) => `Sharing ${t} ${icon} fairly into ${g} baskets!`,
+        visFactClue: (b, a) => `🏡 Fact Family Clue: <span style="color:var(--sky);" class="math-ltr">${b} × ? = ${a}</span>`,
+        visFactCap: 'Division is multiplication in reverse!',
+        visPizzaCap: (n1, n2, d) => `🍕 Red = ${n1}/${d} · Gold = ${n2}/${d} · Count total colored slices out of ${d}!`,
+        visMysteryTip: (b, t) => `What number plus ${b} reaches ${t}?`,
+        visMysteryCap: 'Try counting up or subtracting to peek inside the mystery box!',
+        visPatternCap: '🔍 How much does the number jump each time?',
+        visPemdasStep: (s) => `Step 1 First: ${s}`,
+        visPemdasThen: (a) => `then + ${a}`,
+        visPemdasCap: 'Remember: Parentheses first, then Multiply/Divide, then Add/Subtract!',
+        chromeMissing: '⚠️ <strong>Not detected in this browser.</strong> Chrome Built-in AI (Gemini Nano) works in recent Chrome desktop builds with the Prompt API enabled. You can use <strong>Local Server (Ollama/LM Studio)</strong>, <strong>Online Models</strong>, or the <strong>Built-in Offline Tutor</strong> right now!',
+        chromeReady: (avail) => `✅ <strong>Chrome Built-in Micro AI detected!</strong> Availability: <code>${avail}</code>. Click "Save & Activate" to teach with on-device Gemini Nano!`,
+        testingMsg: '🔌 Sending a quick test greeting to Pip...',
+        testOfflineOk: '🦉 Hoot! Built-in Offline Math Tutor is ready to teach right away!',
+        testConnOk: (ms, reply) => `✅ Connected (${ms}ms): "${reply}"`,
+        testConnErr: (msg) => `❌ Connection failed: ${msg}`,
+        detectChecking: '🔍 Checking local server for installed micro models...',
+        detectFound: (n, list) => `✅ Found ${n} installed local model(s): ${list}`,
+        detectNone: 'No models returned. Make sure your local server is running and CORS is enabled.',
+        detectErr: (url) => `Could not connect to ${url}. Tip: If using Ollama, start with OLLAMA_ORIGINS="*" ollama serve`,
+        webgpuUnsupported: 'WebGPU is not supported in this browser. Try Chrome/Edge desktop or use Local Server / Offline Tutor.',
+        webgpuLoading: (m) => `Initializing ${m} in browser GPU...`,
+        webgpuReady: (m) => `✅ ${m} loaded locally in WebGPU! Click "Save & Activate".`,
+        remPlaceholderQ: 'Quotient',
+        remPlaceholderR: 'Remainder',
+        fallbackNote: (prov, msg) => `\n\n(Note: Couldn't reach ${prov} — ${msg}. Used Offline Tutor backup!)`
+      },
+      ar: {
+        pageTitle: 'ماث سبارك — مغامرة تعلم الرياضيات بالذكاء الاصطناعي للأطفال',
+        brandTitle: 'ماث سبارك',
+        brandSub: 'مغامرة الرياضيات مستوى بمستوى',
+        tabMap: '🗺️ العوالم',
+        tabPlay: '🎮 العب الآن',
+        tabProgress: '🏆 التقدم',
+        langSwitch: '🌐 EN',
+        heroTitle: 'هل أنت مستعد لمغامرة الرياضيات؟',
+        heroDesc: 'تدرّج عبر ٦ عوالم ملوّنة و١٨ مستوى ممتعاً! استخدم المكعبات وشرائح البيتزا وخط الأعداد — وتحدث مع البومة بيب باستخدام نموذج ذكاء اصطناعي محلي أو عبر الإنترنت!',
+        playLevel: (n) => `◀ ابدأ المستوى ${n}`,
+        practiceWeak: '🎯 تدريب نقاط الضعف',
+        unlockAllBtn: '🔓 افتح كل الـ ١٨',
+        lockStepsBtn: '🔒 وضع التدرّج',
+        connectAI: '🤖 ربط نموذج ذكاء',
+        starsOf9: (n) => `⭐ ${n} / 9 نجوم`,
+        levelNum: (n) => `المستوى ${n}`,
+        playArrow: 'العب ←',
+        unlockPrev: 'أكمل المستوى السابق',
+        backWorlds: '→ العوالم',
+        modeChoices: 'خيارات',
+        modeKeypad: 'لوحة أرقام',
+        visualsOn: '👀 الوسائل: مفعّلة',
+        visualsOff: '👀 الوسائل: مخفية',
+        checkAnswer: '✨ تحقّق من الإجابة!',
+        nextBtn: 'التالي ←',
+        tutorName: 'بيب · مدرّب الرياضيات',
+        modelBtn: '⚙️ النموذج',
+        chipHint: '💡 تلميح',
+        chipSteps: '🪜 خطوة بخطوة',
+        chipStory: '🎨 قصة ممتعة',
+        chipAI: '✨ مسألة ذكية',
+        chatPlaceholder: 'اسأل بيب أي سؤال في الرياضيات...',
+        sendBtn: 'إرسال',
+        masteryTitle: '📊 إتقان المهارات ونقاط التحسين',
+        trainWeakest: '🎯 درّب الأضعف',
+        badgesTitle: '🏅 الأوسمة المكتسبة',
+        parentTitle: '👨‍👩‍👧 تحكّم الوالدين والمعلم',
+        unlockAllCheck: 'افتح جميع المستويات الـ ١٨ فوراً (ممتاز لاستكشاف أي مرحلة عمرية)',
+        resetProgress: '🗑️ إعادة التقدم',
+        resetConfirm: 'هل تريد إعادة ضبط جميع النجوم والأوسمة؟ (ستبقى إعدادات نموذج الذكاء محفوظة.)',
+        metricStars: 'مجموع النجوم',
+        metricSolved: 'المسائل المحلولة',
+        metricAcc: 'نسبة الدقة',
+        metricStreak: 'أطول سلسلة والمستويات',
+        notStarted: 'لم يبدأ بعد',
+        needsPractice: 'يحتاج القليل من التدريب',
+        masteryPct: (p) => `إتقان ${p}%`,
+        aiHubTitle: '🤖 ربط مدرّب الذكاء الاصطناعي',
+        aiHubSub: 'استخدم نموذجاً مصغّراً محلياً على جهازك/متصفحك أو اربط نموذجاً سحابياً عبر الإنترنت!',
+        provOfflineName: 'مدرّب مدمج', provOfflineTag: 'فوري · بلا إعداد',
+        provChromeName: 'كروم نانو', provChromeTag: 'ذكاء المتصفح',
+        provLocalName: 'خادم محلي', provLocalTag: 'Ollama / LM Studio',
+        provWebllmName: 'ويب WebGPU', provWebllmTag: 'نموذج داخل المتصفح',
+        provOnlineName: 'نموذج أونلاين', provOnlineTag: 'Gemini / OpenAI / Claude',
+        offlineCallout: '✅ <strong>محرّك التعليم الذكي المدمج جاهز!</strong> يعمل ١٠٠٪ بدون إنترنت وبلا أي إعداد. يشرح الجمع وإطارات العشرة والقيمة المكانية والمصفوفات والقسمة والكسور والأنماط خطوة بخطوة بالعربية.',
+        localCallout: 'اربط أي خادم نماذج مصغّرة محلي على جهازك! لتشغيل Ollama مع المتصفح شغّله بالأمر: <code>OLLAMA_ORIGINS="*" ollama serve</code>',
+        localPresets: 'إعدادات محلية سريعة',
+        localUrl: 'رابط الخادم المحلي (Base URL)',
+        localModel: 'اسم النموذج المصغّر',
+        detectLocal: '🔍 اكتشاف النماذج المثبّتة',
+        webllmCallout: 'يشغّل نموذجاً مصغّراً مباشرةً داخل متصفحك عبر <strong>WebGPU</strong> بدون خادم! يتطلب متصفح Chrome أو Edge على الحاسوب.',
+        webllmModel: 'النموذج المصغّر داخل المتصفح',
+        loadWebllm: '⬇️ تحميل النموذج في المتصفح',
+        onlineProvider: 'مزوّد الذكاء السحابي',
+        onlineCustom: 'واجهة OpenAI مخصصة',
+        onlineEndpoint: 'رابط الواجهة (API Endpoint)',
+        onlineModel: 'معرّف النموذج (Model ID)',
+        onlineKey: 'مفتاح API (يُحفظ محلياً في متصفحك فقط)',
+        onlineKeyPlaceholder: 'الصق مفتاح API هنا...',
+        ageLabel: 'الفئة العمرية للطفل',
+        age5: '٥–٦ سنوات (مبتدئ العد)',
+        age7: '٧–٨ سنوات (متعلم نشيط)',
+        age9: '٩–١٠ سنوات (مستكشف الرياضيات)',
+        age11: '١١–١٢ سنة (بطل الحساب)',
+        styleLabel: 'أسلوب التدريس',
+        styleSoc: 'تلميحات لطيفة أولاً (تفاعلي)',
+        styleSteps: 'شرح واضح خطوة بخطوة',
+        styleStory: 'راوي قصص ممتع',
+        testConn: '🔌 اختبار الاتصال',
+        closeBtn: 'إغلاق',
+        saveActivate: '✅ حفظ وتفعيل',
+        completeMap: '🗺️ العوالم',
+        completeReplay: '🔄 إعادة',
+        completeNext: 'المستوى التالي ←',
+        focusQuestDone: 'أحسنت! أنهيت جولة التدريب المركّز!',
+        levelDone: (n) => `أكملت المستوى ${n} بنجاح!`,
+        perfectSummary: 'علامة كاملة! كل إجاباتك كانت صحيحة من المحاولة الأولى!',
+        effortSummary: (n) => `مجهود رائع! حللت جميع المسائل الـ ${n} وأصبحت أقوى في الرياضيات!`,
+        focusTag: (b) => `🎯 تدريب مركّز · ${b}`,
+        levelTag: (id, name) => `المستوى ${id} · ${name}`,
+        welcomeWeak: (b) => `🎯 وضع التدريب الذكي! لنقوّي مهارة ${b} معاً — أنت بطل وتستطيع!`,
+        welcomeLevel: (id, name) => `🦉 أهلاً بك في المستوى ${id}: ${name}! أنا بيب مدرّب الرياضيات. اضغط "💡 تلميح" أو اسألني في أي وقت!`,
+        praises: ['🌟 رائع جداً! إجابة دقيقة!', '🚀 مذهل! أصبت الهدف!', '🎉 تفكير رياضي عبقري!', '🦉 يا سلام! ذكاء خارق!', '✨ إجابة متألقة يا بطل!'],
+        retryBanner: 'قريب جداً! حاول مرة أخرى — بيب شاركك تلميحاً مفيداً!',
+        autoCluePrefix: 'محاولة جميلة! 💪 ',
+        autoClueMeta: 'تلميح تلقائي',
+        systemMeta: 'النظام',
+        switchedBrain: (label) => `🤖 تم تبديل عقل بيب إلى: ${label}! اسألني أي شيء!`,
+        storyQuestAsked: '✨ أعطني مسألة قصصية ممتعة!',
+        storyQuestReply: 'تفضّل! هذه مسألة قصصية خاصة لك!',
+        chipAskHint: '💡 أعطني تلميحاً!',
+        chipAskSteps: '🪜 اشرح لي الخطوات!',
+        chipAskStory: '🎨 احكِ لي قصة عنها!',
+        voiceOnMsg: 'تم تفعيل القراءة الصوتية!',
+        providerOffline: 'مدرّب مدمج',
+        providerChrome: 'كروم نانو',
+        providerLocal: (m) => `محلي · ${m || 'مصغّر'}`,
+        providerWebgpu: (m) => `WebGPU · ${(m || 'مصغّر').split('-')[0]}`,
+        providerCloud: (m) => `سحابي · ${m || 'AI'}`,
+        offlineBackup: 'نسخة مدمجة احتياطية',
+        offlineStoryMaker: 'صانع القصص المدمج',
+        visThink: 'فكّر فيها خطوة بخطوة — يمكنك طلب تلميح من بيب في أي وقت!',
+        visTapCount: (icon, c) => c === 0 ? `👆 اضغط على كل ${icon} لتعدّها معاً! (العدّ: 0)` : `👆 العدد حتى الآن: ${c}`,
+        visTenFrames: (a, b) => `🔵 ${a} نقاط زرقاء + 🟠 ${b} نقاط برتقالية — لاحظ كيف يكوّن الإطار الأول 10!`,
+        visSub: (a, b, icon) => `نبدأ بـ ${a} ونشطب ${b} — كم ${icon} بقي لدينا؟`,
+        visNumLine: (s, step) => `🦘 ابدأ عند ${s} واقفز للخلف ${step} خطوات!`,
+        visPlaceVal: (n, t, o) => `${n}: ${t} عشرات، ${o} آحاد`,
+        visPlaceLegend: 'الأعمدة الزرقاء = 10 · المكعبات الذهبية = 1',
+        visArray: (r, c) => `${r} صفوف في كل صف ${c} — جرّب العدّ القفزي بمقدار ${c}!`,
+        visSplitTag: 'حيلة التقسيم!',
+        visSplitCap: (a, p1, p2) => `قسّم العدد ${a} إلى ${p1} + ${p2} ليصبح الضرب سهلاً جداً!`,
+        visBasket: (g) => `سلة ${g}`,
+        visLeftover: 'الباقي (R)',
+        visShareCap: (t, icon, g) => `توزيع ${t} ${icon} بالتساوي على ${g} سلال!`,
+        visFactClue: (b, a) => `🏡 عائلة الحقائق: <span style="color:var(--sky);" class="math-ltr">${b} × ? = ${a}</span>`,
+        visFactCap: 'القسمة هي عكس الضرب تماماً!',
+        visPizzaCap: (n1, n2, d) => `🍕 الأحمر = ${n1}/${d} · الذهبي = ${n2}/${d} · عدّ الشرائح الملوّنة من أصل ${d}!`,
+        visMysteryTip: (b, t) => `ما العدد الذي إذا أضفنا إليه ${b} نحصل على ${t}؟`,
+        visMysteryCap: 'جرّب العدّ تصاعدياً أو الطرح لاكتشاف ما بداخل الصندوق السري!',
+        visPatternCap: '🔍 بمقدار كم يقفز العدد في كل مرة؟',
+        visPemdasStep: (s) => `الخطوة الأولى: ${s}`,
+        visPemdasThen: (a) => `ثم + ${a}`,
+        visPemdasCap: 'تذكّر: الأقواس أولاً، ثم الضرب والقسمة، ثم الجمع والطرح!',
+        chromeMissing: '⚠️ <strong>غير متوفر في هذا المتصفح حالياً.</strong> يعمل Gemini Nano في إصدارات Chrome الحديثة للحاسوب. يمكنك استخدام <strong>الخادم المحلي (Ollama/LM Studio)</strong> أو <strong>النماذج السحابية</strong> أو <strong>المدرّب المدمج</strong> فوراً!',
+        chromeReady: (avail) => `✅ <strong>تم اكتشاف ذكاء كروم المحلي!</strong> الحالة: <code>${avail}</code>. اضغط "حفظ وتفعيل" للبدء!`,
+        testingMsg: '🔌 جارٍ إرسال تحية اختبار سريعة إلى بيب...',
+        testOfflineOk: '🦉 مرحباً! المدرّب الذكي المدمج جاهز لتعليمك الرياضيات الآن!',
+        testConnOk: (ms, reply) => `✅ تم الاتصال (${ms}ms): "${reply}"`,
+        testConnErr: (msg) => `❌ تعذّر الاتصال: ${msg}`,
+        detectChecking: '🔍 جارٍ البحث عن النماذج المصغّرة المثبّتة محلياً...',
+        detectFound: (n, list) => `✅ تم العثور على ${n} نموذج محلي: ${list}`,
+        detectNone: 'لم يتم العثور على نماذج. تأكد من تشغيل الخادم المحلي وتفعيل CORS.',
+        detectErr: (url) => `تعذّر الوصول إلى ${url}. لتشغيل Ollama استخدم: OLLAMA_ORIGINS="*" ollama serve`,
+        webgpuUnsupported: 'WebGPU غير مدعوم في هذا المتصفح. جرّب Chrome/Edge على الحاسوب أو استخدم الخادم المحلي أو المدرّب المدمج.',
+        webgpuLoading: (m) => `جارٍ تجهيز ${m} على بطاقة الرسوميات في المتصفح...`,
+        webgpuReady: (m) => `✅ تم تحميل ${m} محلياً في المتصفح! اضغط "حفظ وتفعيل".`,
+        remPlaceholderQ: 'الناتج',
+        remPlaceholderR: 'الباقي',
+        fallbackNote: (prov, msg) => `\n\n(ملاحظة: تعذّر الوصول إلى ${prov} — ${msg}. تم استخدام المدرّب المدمج تلقائياً!)`
+      }
+    };
+
+    const t = (key, ...args) => {
+      const dict = I18N[state.lang] || I18N.en;
+      const val = dict[key] !== undefined ? dict[key] : I18N.en[key];
+      return typeof val === 'function' ? val(...args) : val;
     };
 
     function renderPipSVG(mood = 'happy') {
@@ -1762,10 +2085,16 @@
       if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const clean = text.replace(/[*#_`]/g, '').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ');
+        let clean = text.replace(/[*#_`]/g, '');
+        if (state.lang === 'ar') {
+          clean = clean.replace(/\+/g, ' زائد ').replace(/−/g, ' ناقص ').replace(/×/g, ' ضرب ').replace(/÷/g, ' قسمة ').replace(/=/g, ' يساوي ');
+        } else {
+          clean = clean.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ');
+        }
         const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = state.lang === 'ar' ? 'ar-SA' : 'en-US';
         utter.rate = 0.94;
-        utter.pitch = 1.08;
+        utter.pitch = 1.06;
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
@@ -1808,102 +2137,100 @@
       draw();
     }
 
+    /* ================================================================
+       6-WORLD / 18-LEVEL BILINGUAL CURRICULUM
+       ================================================================ */
     const WORLDS = [
       {
         id: 'addition',
-        name: 'World 1 · Addition Meadow',
-        subtitle: 'Counting friends, making tens & place value',
-        icon: '🌱',
-        color: '#2E9F5E',
+        name: { en: 'World 1 · Addition Meadow', ar: 'العالم ١ · مرج الجمع' },
+        subtitle: { en: 'Counting friends, making tens & place value', ar: 'أصدقاء العد، تكوين العشرة والقيمة المكانية' },
+        icon: '🌱', color: '#2E9F5E',
         levels: [
-          { id: 1, name: 'Counting Friends', desc: 'Add playful fruits & stars up to 10', example: '3 + 4 = ?', branch: 'addition', count: 6 },
-          { id: 2, name: 'Making Tens', desc: 'Fill ten-frames & add up to 20', example: '8 + 5 = ?', branch: 'addition', count: 6 },
-          { id: 3, name: 'Two-Digit Hoppers', desc: 'Add tens & ones blocks up to 99', example: '24 + 15 = ?', branch: 'addition', count: 6 }
+          { id: 1, name: { en: 'Counting Friends', ar: 'أصدقاء العد' }, desc: { en: 'Add playful fruits & stars up to 10', ar: 'جمع الفواكه والنجوم حتى ١٠' }, example: '3 + 4 = ?', branch: 'addition', count: 6 },
+          { id: 2, name: { en: 'Making Tens', ar: 'تكوين العشرة' }, desc: { en: 'Fill ten-frames & add up to 20', ar: 'استخدام إطارات العشرة للجمع حتى ٢٠' }, example: '8 + 5 = ?', branch: 'addition', count: 6 },
+          { id: 3, name: { en: 'Two-Digit Hoppers', ar: 'قفزات العشرات والآحاد' }, desc: { en: 'Add tens & ones blocks up to 99', ar: 'جمع عددين من رقمين حتى ٩٩' }, example: '24 + 15 = ?', branch: 'addition', count: 6 }
         ]
       },
       {
         id: 'subtraction',
-        name: 'World 2 · Subtraction Island',
-        subtitle: 'Take-away visuals, number line hops & big differences',
-        icon: '🏝️',
-        color: '#219EBC',
+        name: { en: 'World 2 · Subtraction Island', ar: 'العالم ٢ · جزيرة الطرح' },
+        subtitle: { en: 'Take-away visuals, number line hops & big differences', ar: 'الطرح بالصور، خط الأعداد والفرق بين الأرقام' },
+        icon: '🏝️', color: '#219EBC',
         levels: [
-          { id: 4, name: 'Take-Away Garden', desc: 'Cross out items to subtract within 10', example: '9 − 4 = ?', branch: 'subtraction', count: 6 },
-          { id: 5, name: 'Number Line Hopper', desc: 'Hop backwards along the number line', example: '15 − 6 = ?', branch: 'subtraction', count: 6 },
-          { id: 6, name: 'Island Subtractors', desc: 'Two-digit subtraction with place value', example: '43 − 18 = ?', branch: 'subtraction', count: 6 }
+          { id: 4, name: { en: 'Take-Away Garden', ar: 'حديقة الطرح' }, desc: { en: 'Cross out items to subtract within 10', ar: 'شطب الأشكال للطرح حتى ١٠' }, example: '9 − 4 = ?', branch: 'subtraction', count: 6 },
+          { id: 5, name: { en: 'Number Line Hopper', ar: 'قافز خط الأعداد' }, desc: { en: 'Hop backwards along the number line', ar: 'القفز للخلف على خط الأعداد حتى ٢٠' }, example: '15 − 6 = ?', branch: 'subtraction', count: 6 },
+          { id: 6, name: { en: 'Island Subtractors', ar: 'أبطال طرح العشرات' }, desc: { en: 'Two-digit subtraction with place value', ar: 'طرح الأعداد من رقمين بالقيمة المكانية' }, example: '43 − 18 = ?', branch: 'subtraction', count: 6 }
         ]
       },
       {
         id: 'multiplication',
-        name: 'World 3 · Multiplication Mountain',
-        subtitle: 'Skip-counting, colorful arrays & times table tricks',
-        icon: '⛰️',
-        color: '#EA7317',
+        name: { en: 'World 3 · Multiplication Mountain', ar: 'العالم ٣ · جبل الضرب' },
+        subtitle: { en: 'Skip-counting, colorful arrays & times table tricks', ar: 'العدّ القفزي، المصفوفات وحيل جداول الضرب' },
+        icon: '⛰️', color: '#EA7317',
         levels: [
-          { id: 7, name: 'Skip-Count Steps', desc: 'Friendly ×2, ×5, and ×10 equal groups', example: '4 × 5 = ?', branch: 'multiplication', count: 6 },
-          { id: 8, name: 'Array Builders', desc: 'Rows & columns for ×3, ×4, and ×6', example: '3 × 6 = ?', branch: 'multiplication', count: 6 },
-          { id: 9, name: 'Mountain Masters', desc: 'Master ×7, ×8, ×9, and ×12 patterns', example: '7 × 8 = ?', branch: 'multiplication', count: 6 }
+          { id: 7, name: { en: 'Skip-Count Steps', ar: 'خطوات العدّ القفزي' }, desc: { en: 'Friendly ×2, ×5, and ×10 equal groups', ar: 'جداول ×2 و ×5 و ×10 بالمجموعات' }, example: '4 × 5 = ?', branch: 'multiplication', count: 6 },
+          { id: 8, name: { en: 'Array Builders', ar: 'بُناة المصفوفات' }, desc: { en: 'Rows & columns for ×3, ×4, and ×6', ar: 'الصفوف والأعمدة لجداول ×3 و ×4 و ×6' }, example: '3 × 6 = ?', branch: 'multiplication', count: 6 },
+          { id: 9, name: { en: 'Mountain Masters', ar: 'أبطال جداول الضرب' }, desc: { en: 'Master ×7, ×8, ×9, and ×12 patterns', ar: 'إتقان جداول ×7 و ×8 و ×9 و ×12' }, example: '7 × 8 = ?', branch: 'multiplication', count: 6 }
         ]
       },
       {
         id: 'division',
-        name: 'World 4 · Division Lagoon',
-        subtitle: 'Fair sharing, fact families & remainders',
-        icon: '🐬',
-        color: '#E04F8B',
+        name: { en: 'World 4 · Division Lagoon', ar: 'العالم ٤ · بحيرة القسمة' },
+        subtitle: { en: 'Fair sharing, fact families & remainders', ar: 'التوزيع العادل، عائلة الحقائق وباقي القسمة' },
+        icon: '🐬', color: '#E04F8B',
         levels: [
-          { id: 10, name: 'Fair Sharing', desc: 'Share treats evenly into baskets', example: '12 ÷ 3 = ?', branch: 'division', count: 6 },
-          { id: 11, name: 'Fact Family Swimmers', desc: 'Connect times tables with division', example: '36 ÷ 6 = ?', branch: 'division', count: 6 },
-          { id: 12, name: 'Remainder Reef', desc: 'Share equally & spot the leftovers', example: '17 ÷ 5 = 3 R 2', branch: 'division', count: 6 }
+          { id: 10, name: { en: 'Fair Sharing', ar: 'التوزيع العادل' }, desc: { en: 'Share treats evenly into baskets', ar: 'تقسيم الأشياء بالتساوي في سلال' }, example: '12 ÷ 3 = ?', branch: 'division', count: 6 },
+          { id: 11, name: { en: 'Fact Family Swimmers', ar: 'عائلة الحقائق' }, desc: { en: 'Connect times tables with division', ar: 'الربط بين الضرب والقسمة' }, example: '36 ÷ 6 = ?', branch: 'division', count: 6 },
+          { id: 12, name: { en: 'Remainder Reef', ar: 'شعاب الباقي' }, desc: { en: 'Share equally & spot the leftovers', ar: 'القسمة مع الباقي بالصور' }, example: '17 ÷ 5 = 3 R 2', branch: 'division', count: 6 }
         ]
       },
       {
         id: 'fractions',
-        name: 'World 5 · Fraction & Pattern Castle',
-        subtitle: 'Pizza slices, mystery boxes & PEMDAS Jr.',
-        icon: '🏰',
-        color: '#7C3AED',
+        name: { en: 'World 5 · Fraction & Pattern Castle', ar: 'العالم ٥ · قلعة الكسور والأنماط' },
+        subtitle: { en: 'Pizza slices, mystery boxes & PEMDAS Jr.', ar: 'شرائح البيتزا، الألغاز العددية وترتيب العمليات' },
+        icon: '🏰', color: '#7C3AED',
         levels: [
-          { id: 13, name: 'Pizza Slices', desc: 'Add matching fraction slices visually', example: '2/6 + 3/6 = ?', branch: 'fractions', count: 6 },
-          { id: 14, name: 'Mystery Boxes', desc: 'Find missing numbers & sequences', example: '? + 7 = 15', branch: 'patterns', count: 6 },
-          { id: 15, name: 'Order of Operations', desc: 'Solve parentheses & mixed steps', example: '(3 + 2) × 4 = ?', branch: 'patterns', count: 6 }
+          { id: 13, name: { en: 'Pizza Slices', ar: 'شرائح البيتزا' }, desc: { en: 'Add matching fraction slices visually', ar: 'جمع الكسور المتشابهة بالبيتزا' }, example: '2/6 + 3/6 = ?', branch: 'fractions', count: 6 },
+          { id: 14, name: { en: 'Mystery Boxes', ar: 'الصناديق السرية' }, desc: { en: 'Find missing numbers & sequences', ar: 'إيجاد العدد المجهول وإكمال النمط' }, example: '? + 7 = 15', branch: 'patterns', count: 6 },
+          { id: 15, name: { en: 'Order of Operations', ar: 'ترتيب العمليات' }, desc: { en: 'Solve parentheses & mixed steps', ar: 'الأقواس والعمليات المختلطة خطوة بخطوة' }, example: '(3 + 2) × 4 = ?', branch: 'patterns', count: 6 }
         ]
       },
       {
         id: 'galaxy',
-        name: 'World 6 · Brainy Boss Galaxy',
-        subtitle: 'Mixed quests, fun word stories & adaptive mastery',
-        icon: '🚀',
-        color: '#D97706',
+        name: { en: 'World 6 · Brainy Boss Galaxy', ar: 'العالم ٦ · مجرة الأبطال' },
+        subtitle: { en: 'Mixed quests, fun word stories & adaptive mastery', ar: 'تحديات مختلطة، مسائل قصصية وتحدي التكيّف' },
+        icon: '🚀', color: '#D97706',
         levels: [
-          { id: 16, name: 'Mixed Calculation Spark', desc: 'Switch smoothly between +, −, ×, ÷', example: 'Mixed + − × ÷', branch: 'mixed', count: 6 },
-          { id: 17, name: 'Story Problem Quests', desc: 'Real-world kid stories to solve', example: 'Cupcakes & Rockets', branch: 'mixed', count: 6 },
-          { id: 18, name: 'Grand Math Champion', desc: 'Adaptive finale targeting your skills', example: 'Boss Challenge', branch: 'mixed', count: 8 }
+          { id: 16, name: { en: 'Mixed Calculation Spark', ar: 'تحدي العمليات المختلطة' }, desc: { en: 'Switch smoothly between +, −, ×, ÷', ar: 'التنقل بمهارة بين + و − و × و ÷' }, example: '+ − × ÷', branch: 'mixed', count: 6 },
+          { id: 17, name: { en: 'Story Problem Quests', ar: 'قصص ومسائل ممتعة' }, desc: { en: 'Real-world kid stories to solve', ar: 'مسائل كلامية من حياة الأطفال' }, example: '🧁 🚀 🦕', branch: 'mixed', count: 6 },
+          { id: 18, name: { en: 'Grand Math Champion', ar: 'بطل الرياضيات الأعظم' }, desc: { en: 'Adaptive finale targeting your skills', ar: 'تحدٍ ذكي يركّز على تطوير مهاراتك' }, example: '👑 Boss', branch: 'mixed', count: 8 }
         ]
       }
     ];
 
     const ALL_LEVELS = WORLDS.flatMap(w => w.levels.map(l => ({ ...l, worldName: w.name, worldColor: w.color, worldIcon: w.icon })));
+    const loc = (obj) => typeof obj === 'string' ? obj : (obj?.[state.lang] || obj?.en || '');
 
     const BRANCH_META = {
-      addition: { label: 'Addition', color: '#2E9F5E' },
-      subtraction: { label: 'Subtraction', color: '#219EBC' },
-      multiplication: { label: 'Multiplication', color: '#EA7317' },
-      division: { label: 'Division', color: '#E04F8B' },
-      fractions: { label: 'Fractions', color: '#7C3AED' },
-      patterns: { label: 'Patterns & Logic', color: '#D97706' }
+      addition: { label: { en: 'Addition', ar: 'الجمع' }, color: '#2E9F5E' },
+      subtraction: { label: { en: 'Subtraction', ar: 'الطرح' }, color: '#219EBC' },
+      multiplication: { label: { en: 'Multiplication', ar: 'الضرب' }, color: '#EA7317' },
+      division: { label: { en: 'Division', ar: 'القسمة' }, color: '#E04F8B' },
+      fractions: { label: { en: 'Fractions', ar: 'الكسور' }, color: '#7C3AED' },
+      patterns: { label: { en: 'Patterns & Logic', ar: 'الأنماط والمنطق' }, color: '#D97706' }
     };
 
     const BADGES = [
-      { id: 'first_spark', icon: '✨', name: 'First Spark', hint: 'Solve your first problem' },
-      { id: 'streak_5', icon: '🔥', name: 'Hot Streak', hint: 'Get 5 right in a row' },
-      { id: 'world1', icon: '🌱', name: 'Meadow Hero', hint: 'Complete World 1' },
-      { id: 'world2', icon: '🏝️', name: 'Island Explorer', hint: 'Complete World 2' },
-      { id: 'world3', icon: '⛰️', name: 'Array Architect', hint: 'Complete World 3' },
-      { id: 'world4', icon: '🐬', name: 'Fair Sharer', hint: 'Complete World 4' },
-      { id: 'world5', icon: '🍕', name: 'Fraction Chef', hint: 'Complete World 5' },
-      { id: 'ai_pal', icon: '🤖', name: 'AI Curious', hint: 'Chat with Pip the Coach' },
-      { id: 'champion', icon: '👑', name: 'Math Champion', hint: 'Earn 25+ total stars' }
+      { id: 'first_spark', icon: '✨', name: { en: 'First Spark', ar: 'الشرارة الأولى' }, hint: { en: 'Solve your first problem', ar: 'حلّ أول مسألة' } },
+      { id: 'streak_5', icon: '🔥', name: { en: 'Hot Streak', ar: 'سلسلة مشتعلة' }, hint: { en: 'Get 5 right in a row', ar: '٥ إجابات صحيحة متتالية' } },
+      { id: 'world1', icon: '🌱', name: { en: 'Meadow Hero', ar: 'بطل المرج' }, hint: { en: 'Complete World 1', ar: 'أكمل العالم ١' } },
+      { id: 'world2', icon: '🏝️', name: { en: 'Island Explorer', ar: 'مستكشف الجزيرة' }, hint: { en: 'Complete World 2', ar: 'أكمل العالم ٢' } },
+      { id: 'world3', icon: '⛰️', name: { en: 'Array Architect', ar: 'مهندس المصفوفات' }, hint: { en: 'Complete World 3', ar: 'أكمل العالم ٣' } },
+      { id: 'world4', icon: '🐬', name: { en: 'Fair Sharer', ar: 'موزّع عادل' }, hint: { en: 'Complete World 4', ar: 'أكمل العالم ٤' } },
+      { id: 'world5', icon: '🍕', name: { en: 'Fraction Chef', ar: 'شيف الكسور' }, hint: { en: 'Complete World 5', ar: 'أكمل العالم ٥' } },
+      { id: 'ai_pal', icon: '🤖', name: { en: 'AI Curious', ar: 'صديق الذكاء' }, hint: { en: 'Chat with Pip the Coach', ar: 'تحدّث مع المدرّب بيب' } },
+      { id: 'champion', icon: '👑', name: { en: 'Math Champion', ar: 'بطل الرياضيات' }, hint: { en: 'Earn 25+ total stars', ar: 'اجمع ٢٥ نجمة أو أكثر' } }
     ];
 
     const FUN_ICONS = ['🍎', '⭐', '🍓', '🐥', '🧁', '🎈', '🐢', '🦋', '🍪', '🚀'];
@@ -1986,7 +2313,7 @@
       if (levelId === 14) {
         if (Math.random() < 0.5) {
           const x = rand(3, 14), b = rand(4, 12), total = x + b;
-          return { levelId, branch: 'patterns', kind: 'number', equation: `? + ${b} = ${total}`, answer: String(x), choices: makeChoices(x, 1, 6), visual: { type: 'mystery_box', eq: `? + ${b} = ${total}`, tip: `What number plus ${b} reaches ${total}?` }, meta: { op: 'mystery', x, b, total } };
+          return { levelId, branch: 'patterns', kind: 'number', equation: `? + ${b} = ${total}`, answer: String(x), choices: makeChoices(x, 1, 6), visual: { type: 'mystery_box', b, total }, meta: { op: 'mystery', x, b, total } };
         }
         const step = pick([2, 3, 4, 5, 6]), start = rand(2, 10), seq = [start, start + step, start + step * 2, start + step * 3], ans = start + step * 4;
         return { levelId, branch: 'patterns', kind: 'number', equation: `${seq.join(', ')}, ?`, answer: String(ans), choices: makeChoices(ans, 2, 10), visual: { type: 'pattern', seq, step }, meta: { op: 'pattern', seq, step, ans } };
@@ -1995,18 +2322,62 @@
         const a = rand(2, 6), b = rand(2, 6), c = rand(2, 5);
         if (Math.random() < 0.5) {
           const ans = (a + b) * c;
-          return { levelId, branch: 'patterns', kind: 'number', equation: `(${a} + ${b}) × ${c} = ?`, answer: String(ans), choices: makeChoices(ans, 4, 12), visual: { type: 'pemdas', step1: `${a} + ${b}`, rest: `× ${c}` }, meta: { op: 'pemdas1', a, b, c, ans } };
+          return { levelId, branch: 'patterns', kind: 'number', equation: `(${a} + ${b}) × ${c} = ?`, answer: String(ans), choices: makeChoices(ans, 4, 12), visual: { type: 'pemdas', step1: `${a} + ${b}`, mode: 'mul', c }, meta: { op: 'pemdas1', a, b, c, ans } };
         }
         const ans = a + b * c;
-        return { levelId, branch: 'patterns', kind: 'number', equation: `${a} + ${b} × ${c} = ?`, answer: String(ans), choices: makeChoices(ans, 4, 12), visual: { type: 'pemdas', step1: `${b} × ${c}`, rest: `then + ${a}` }, meta: { op: 'pemdas2', a, b, c, ans } };
+        return { levelId, branch: 'patterns', kind: 'number', equation: `${a} + ${b} × ${c} = ?`, answer: String(ans), choices: makeChoices(ans, 4, 12), visual: { type: 'pemdas', step1: `${b} × ${c}`, mode: 'add', a }, meta: { op: 'pemdas2', a, b, c, ans } };
       }
       if (levelId === 16) return generateProblemForLevel(pick([3, 6, 8, 11]));
       if (levelId === 17) {
         const templates = [
-          () => { const a = rand(4, 9), b = rand(3, 6), ans = a * b; return { levelId, branch: 'multiplication', kind: 'number', story: `🦕 Maya packed ${a} dinosaur stickers into each of ${b} gift bags. How many stickers did she pack in all?`, equation: `${a} × ${b} = ?`, answer: String(ans), choices: makeChoices(ans, 6, 12), visual: { type: 'array', rows: b, cols: a, color: '#2E9F5E' }, meta: { op: '*', a, b, ans } }; },
-          () => { const a = rand(18, 36), b = rand(6, 15), ans = a - b; return { levelId, branch: 'subtraction', kind: 'number', story: `🧁 Chef Leo baked ${a} rainbow cupcakes. His friends ate ${b} of them at the party. How many cupcakes are left?`, equation: `${a} − ${b} = ?`, answer: String(ans), choices: makeChoices(ans, 2, 10), visual: { type: 'place_value', a, b, op: '−' }, meta: { op: '-', a, b, ans } }; },
-          () => { const groups = rand(3, 6), per = rand(4, 8), total = groups * per; return { levelId, branch: 'division', kind: 'number', story: `🚀 Captain Zara has ${total} star crystals to share equally among ${groups} rockets. How many crystals does each rocket get?`, equation: `${total} ÷ ${groups} = ?`, answer: String(per), choices: makeChoices(per, 1, 6), visual: { type: 'baskets', total, groups, perGroup: per, rem: 0, icon: '⭐' }, meta: { op: '/', a: total, b: groups, ans: per, rem: 0 } }; },
-          () => { const a = rand(14, 35), b = rand(12, 28), ans = a + b; return { levelId, branch: 'addition', kind: 'number', story: `⚽ Omar scored ${a} points in round one and ${b} points in round two. What is his total score?`, equation: `${a} + ${b} = ?`, answer: String(ans), choices: makeChoices(ans, 15, 12), visual: { type: 'place_value', a, b, op: '+' }, meta: { op: '+', a, b, ans } }; }
+          () => {
+            const a = rand(4, 9), b = rand(3, 6), ans = a * b;
+            return {
+              levelId, branch: 'multiplication', kind: 'number',
+              story: {
+                en: `🦕 Maya packed ${a} dinosaur stickers into each of ${b} gift bags. How many stickers did she pack in all?`,
+                ar: `🦕 وضعت مايا ${a} ملصقات ديناصورات في كل كيس من ${b} أكياس هدايا. كم ملصقاً جمعت في المجموع؟`
+              },
+              equation: `${a} × ${b} = ?`, answer: String(ans), choices: makeChoices(ans, 6, 12),
+              visual: { type: 'array', rows: b, cols: a, color: '#2E9F5E' }, meta: { op: '*', a, b, ans }
+            };
+          },
+          () => {
+            const a = rand(18, 36), b = rand(6, 15), ans = a - b;
+            return {
+              levelId, branch: 'subtraction', kind: 'number',
+              story: {
+                en: `🧁 Chef Leo baked ${a} rainbow cupcakes. His friends ate ${b} of them at the party. How many cupcakes are left?`,
+                ar: `🧁 خبز الشيف ليث ${a} قطعة كب كيك ملوّنة، وأكل أصدقاؤه ${b} منها في الحفلة. كم قطعة بقيت؟`
+              },
+              equation: `${a} − ${b} = ?`, answer: String(ans), choices: makeChoices(ans, 2, 10),
+              visual: { type: 'place_value', a, b, op: '−' }, meta: { op: '-', a, b, ans }
+            };
+          },
+          () => {
+            const groups = rand(3, 6), per = rand(4, 8), total = groups * per;
+            return {
+              levelId, branch: 'division', kind: 'number',
+              story: {
+                en: `🚀 Captain Zara has ${total} star crystals to share equally among ${groups} rockets. How many crystals does each rocket get?`,
+                ar: `🚀 لدى الكابتن سارة ${total} نجمة مضيئة تريد توزيعها بالتساوي على ${groups} صواريخ. كم نجمة يحصل كل صاروخ؟`
+              },
+              equation: `${total} ÷ ${groups} = ?`, answer: String(per), choices: makeChoices(per, 1, 6),
+              visual: { type: 'baskets', total, groups, perGroup: per, rem: 0, icon: '⭐' }, meta: { op: '/', a: total, b: groups, ans: per, rem: 0 }
+            };
+          },
+          () => {
+            const a = rand(14, 35), b = rand(12, 28), ans = a + b;
+            return {
+              levelId, branch: 'addition', kind: 'number',
+              story: {
+                en: `⚽ Omar scored ${a} points in round one and ${b} points in round two. What is his total score?`,
+                ar: `⚽ سجّل عمر ${a} نقطة في الجولة الأولى و ${b} نقطة في الجولة الثانية. ما مجموع نقاطه؟`
+              },
+              equation: `${a} + ${b} = ?`, answer: String(ans), choices: makeChoices(ans, 15, 12),
+              visual: { type: 'place_value', a, b, op: '+' }, meta: { op: '+', a, b, ans }
+            };
+          }
         ];
         return pick(templates)();
       }
@@ -2023,16 +2394,16 @@
       if (!state.showVisuals) { box.classList.add('hidden'); return; }
       box.classList.remove('hidden');
       const v = problem.visual;
-      if (!v) { box.innerHTML = `<div class="visual-caption">Think it through step by step — ask Pip for a hint anytime!</div>`; return; }
+      if (!v) { box.innerHTML = `<div class="visual-caption">${t('visThink')}</div>`; return; }
 
       if (v.type === 'counters_add') {
-        const makeGroup = (n) => Array.from({ length: n }, () => `<div class="counter-item" title="Tap to count!">${v.icon}</div>`).join('');
-        box.innerHTML = `<div class="counters-row"><div class="counter-group">${makeGroup(v.a)}</div><span style="font-size:1.5rem;font-weight:900;color:var(--text-muted);">+</span><div class="counter-group group-b">${makeGroup(v.b)}</div></div><div class="visual-caption" id="count-readout">👆 Tap each ${v.icon} to count them all! (Counted: 0)</div>`;
+        const makeGroup = (n) => Array.from({ length: n }, () => `<div class="counter-item">${v.icon}</div>`).join('');
+        box.innerHTML = `<div class="counters-row"><div class="counter-group">${makeGroup(v.a)}</div><span style="font-size:1.5rem;font-weight:900;color:var(--text-muted);">+</span><div class="counter-group group-b">${makeGroup(v.b)}</div></div><div class="visual-caption" id="count-readout">${t('visTapCount', v.icon, 0)}</div>`;
         box.querySelectorAll('.counter-item').forEach(el => {
           el.addEventListener('click', () => {
             el.classList.toggle('counted');
             const c = box.querySelectorAll('.counter-item.counted').length;
-            $('count-readout').textContent = `👆 Counted so far: ${c}`;
+            $('count-readout').textContent = t('visTapCount', v.icon, c);
             playTone('tap');
           });
         });
@@ -2050,12 +2421,12 @@
           }
           return `<div class="ten-frame">${cells}</div>`;
         };
-        box.innerHTML = `<div class="ten-frames-wrap">${makeFrame(0)}${makeFrame(10)}</div><div class="visual-caption">🔵 ${v.a} blue dots + 🟠 ${v.b} orange dots — notice how the first frame makes 10!</div>`;
+        box.innerHTML = `<div class="ten-frames-wrap">${makeFrame(0)}${makeFrame(10)}</div><div class="visual-caption">${t('visTenFrames', v.a, v.b)}</div>`;
         return;
       }
       if (v.type === 'counters_sub') {
-        const items = Array.from({ length: v.a }, (_, i) => `<div class="counter-item ${i >= v.a - v.b ? 'crossed' : ''}" title="Tap to cross out or restore">${v.icon}</div>`).join('');
-        box.innerHTML = `<div class="counter-group" style="max-width:360px;">${items}</div><div class="visual-caption">Start with ${v.a}, cross out ${v.b} — count the ${v.icon} left!</div>`;
+        const items = Array.from({ length: v.a }, (_, i) => `<div class="counter-item ${i >= v.a - v.b ? 'crossed' : ''}">${v.icon}</div>`).join('');
+        box.innerHTML = `<div class="counter-group" style="max-width:360px;">${items}</div><div class="visual-caption">${t('visSub', v.a, v.b, v.icon)}</div>`;
         box.querySelectorAll('.counter-item').forEach(el => el.addEventListener('click', () => { el.classList.toggle('crossed'); playTone('tap'); }));
         return;
       }
@@ -2071,40 +2442,40 @@
           const x1 = xOf(v.start - i), x2 = xOf(v.start - i - 1), mx = (x1 + x2) / 2;
           arcs += `<path d="M ${x1} 52 Q ${mx} 22 ${x2} 52" stroke="#219EBC" stroke-width="2.5" fill="none" stroke-dasharray="4 2"/>`;
         }
-        box.innerHTML = `<div style="width:100%;overflow-x:auto;"><svg viewBox="0 0 ${width} 94" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto;"><line x1="${pad}" y1="60" x2="${width - pad}" y2="60" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>${arcs}${ticks}<circle cx="${xOf(v.start)}" cy="60" r="6" fill="#FB8500"/></svg></div><div class="visual-caption">🦘 Start at ${v.start} and hop back ${v.step} steps!</div>`;
+        box.innerHTML = `<div style="width:100%;overflow-x:auto;" class="math-ltr"><svg viewBox="0 0 ${width} 94" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto;"><line x1="${pad}" y1="60" x2="${width - pad}" y2="60" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>${arcs}${ticks}<circle cx="${xOf(v.start)}" cy="60" r="6" fill="#FB8500"/></svg></div><div class="visual-caption">${t('visNumLine', v.start, v.step)}</div>`;
         return;
       }
       if (v.type === 'place_value') {
-        const renderNum = (n, label) => {
+        const renderNum = (n) => {
           const tens = Math.floor(n / 10), ones = n % 10;
-          const rods = Array.from({ length: tens }, () => '<div class="ten-rod" title="10"></div>').join('');
-          const cubes = Array.from({ length: ones }, () => '<div class="one-cube" title="1"></div>').join('');
-          return `<div class="pv-block"><div class="pv-shapes">${rods}<div style="width:6px;"></div>${cubes}</div><div style="font-size:0.82rem;font-weight:900;">${label}: ${tens} tens, ${ones} ones</div></div>`;
+          const rods = Array.from({ length: tens }, () => '<div class="ten-rod"></div>').join('');
+          const cubes = Array.from({ length: ones }, () => '<div class="one-cube"></div>').join('');
+          return `<div class="pv-block"><div class="pv-shapes">${rods}<div style="width:6px;"></div>${cubes}</div><div style="font-size:0.82rem;font-weight:900;">${t('visPlaceVal', n, tens, ones)}</div></div>`;
         };
-        box.innerHTML = `<div class="place-value-wrap">${renderNum(v.a, v.a)}<span style="font-size:1.4rem;font-weight:900;align-self:center;">${v.op}</span>${renderNum(v.b, v.b)}</div><div class="visual-caption">Tall blue rods = 10 · Small gold cubes = 1</div>`;
+        box.innerHTML = `<div class="place-value-wrap">${renderNum(v.a)}<span style="font-size:1.4rem;font-weight:900;align-self:center;">${v.op}</span>${renderNum(v.b)}</div><div class="visual-caption">${t('visPlaceLegend')}</div>`;
         return;
       }
       if (v.type === 'array') {
         const cols = Math.min(v.cols, 10), rows = Math.min(v.rows, 8);
         let dots = '';
         for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) dots += `<div class="array-dot" style="background:${v.color};"></div>`;
-        box.innerHTML = `<div class="array-grid" style="grid-template-columns:repeat(${cols}, 20px);">${dots}</div><div class="visual-caption">${v.rows} rows of ${v.cols} — try skip-counting by ${v.cols}!</div>`;
+        box.innerHTML = `<div class="array-grid" style="grid-template-columns:repeat(${cols}, 20px);">${dots}</div><div class="visual-caption">${t('visArray', v.rows, v.cols)}</div>`;
         return;
       }
       if (v.type === 'split_mult') {
         const part1 = v.a >= 10 ? 10 : Math.floor(v.a / 2), part2 = v.a - part1;
-        box.innerHTML = `<div class="row-gap" style="justify-content:center;"><span class="topic-tag">Split Trick!</span><span style="font-weight:900;font-size:1rem;">(${part1} × ${v.b}) + (${part2} × ${v.b})</span></div><div class="visual-caption">Break ${v.a} into ${part1} + ${part2} to make multiplying super easy!</div>`;
+        box.innerHTML = `<div class="row-gap" style="justify-content:center;"><span class="topic-tag">${t('visSplitTag')}</span><span class="math-ltr" style="font-weight:900;font-size:1rem;">(${part1} × ${v.b}) + (${part2} × ${v.b})</span></div><div class="visual-caption">${t('visSplitCap', v.a, part1, part2)}</div>`;
         return;
       }
       if (v.type === 'baskets') {
         let basketsHTML = '';
-        for (let g = 1; g <= v.groups; g++) basketsHTML += `<div class="basket-box"><div class="basket-label">Basket ${g}</div><div style="font-size:1.1rem;letter-spacing:2px;">${v.icon.repeat(v.perGroup)}</div></div>`;
-        const remHTML = v.rem > 0 ? `<div class="basket-box" style="background:rgba(255,183,3,0.18);border-color:#F59E0B;"><div class="basket-label" style="color:#B45309;">Leftover (R)</div><div style="font-size:1.1rem;">${v.icon.repeat(v.rem)}</div></div>` : '';
-        box.innerHTML = `<div class="baskets-wrap">${basketsHTML}${remHTML}</div><div class="visual-caption">Sharing ${v.total} ${v.icon} fairly into ${v.groups} baskets!</div>`;
+        for (let g = 1; g <= v.groups; g++) basketsHTML += `<div class="basket-box"><div class="basket-label">${t('visBasket', g)}</div><div style="font-size:1.1rem;letter-spacing:2px;">${v.icon.repeat(v.perGroup)}</div></div>`;
+        const remHTML = v.rem > 0 ? `<div class="basket-box" style="background:rgba(255,183,3,0.18);border-color:#F59E0B;"><div class="basket-label" style="color:#B45309;">${t('visLeftover')}</div><div style="font-size:1.1rem;">${v.icon.repeat(v.rem)}</div></div>` : '';
+        box.innerHTML = `<div class="baskets-wrap">${basketsHTML}${remHTML}</div><div class="visual-caption">${t('visShareCap', v.total, v.icon, v.groups)}</div>`;
         return;
       }
       if (v.type === 'fact_family') {
-        box.innerHTML = `<div style="font-weight:900;font-size:1.05rem;">🏡 Fact Family Clue: <span style="color:var(--sky);">${v.b} × ? = ${v.a}</span></div><div class="visual-caption">Division is multiplication in reverse!</div>`;
+        box.innerHTML = `<div style="font-weight:900;font-size:1.05rem;">${t('visFactClue', v.b, v.a)}</div><div class="visual-caption">${t('visFactCap')}</div>`;
         return;
       }
       if (v.type === 'pizza') {
@@ -2117,24 +2488,29 @@
           const fill = i < v.n1 ? '#FF6B6B' : i < v.n1 + v.n2 ? '#FFB703' : '#F1F5F9';
           slices += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${fill}" stroke="#1E293B" stroke-width="2"/>`;
         }
-        box.innerHTML = `<svg viewBox="0 0 128 128" width="120" height="120">${slices}</svg><div class="visual-caption">🍕 Red = ${v.n1}/${v.den} · Gold = ${v.n2}/${v.den} · Count total colored slices out of ${v.den}!</div>`;
+        box.innerHTML = `<svg viewBox="0 0 128 128" width="120" height="120">${slices}</svg><div class="visual-caption">${t('visPizzaCap', v.n1, v.n2, v.den)}</div>`;
         return;
       }
       if (v.type === 'mystery_box') {
-        box.innerHTML = `<div style="font-size:1.05rem;font-weight:900;">📦 ${v.tip}</div><div class="visual-caption">Try counting up or subtracting to peek inside the mystery box!</div>`;
+        box.innerHTML = `<div style="font-size:1.05rem;font-weight:900;">📦 ${t('visMysteryTip', v.b, v.total)}</div><div class="visual-caption">${t('visMysteryCap')}</div>`;
         return;
       }
       if (v.type === 'pattern') {
         const tiles = v.seq.map(n => `<span style="padding:6px 12px;border-radius:10px;background:var(--bg-subtle);border:2px solid var(--border-soft);font-weight:900;">${n}</span>`).join('<span style="font-weight:900;color:var(--sky);">→</span>');
-        box.innerHTML = `<div class="row-gap" style="justify-content:center;">${tiles}<span style="font-weight:900;color:var(--sky);">→</span><span style="padding:6px 14px;border-radius:10px;background:#FEF3C7;color:#92400E;border:2px dashed #F59E0B;font-weight:900;">?</span></div><div class="visual-caption">🔍 How much does the number jump each time?</div>`;
+        box.innerHTML = `<div class="row-gap math-ltr" style="justify-content:center;">${tiles}<span style="font-weight:900;color:var(--sky);">→</span><span style="padding:6px 14px;border-radius:10px;background:#FEF3C7;color:#92400E;border:2px dashed #F59E0B;font-weight:900;">?</span></div><div class="visual-caption">${t('visPatternCap')}</div>`;
         return;
       }
       if (v.type === 'pemdas') {
-        box.innerHTML = `<div class="row-gap" style="justify-content:center;"><span class="topic-tag">Step 1 First: ${v.step1}</span><span style="font-weight:900;color:var(--text-muted);">${v.rest}</span></div><div class="visual-caption">Remember: Parentheses first, then Multiply/Divide, then Add/Subtract!</div>`;
+        const rest = v.mode === 'mul' ? `× ${v.c}` : t('visPemdasThen', v.a);
+        box.innerHTML = `<div class="row-gap" style="justify-content:center;"><span class="topic-tag">${t('visPemdasStep', v.step1)}</span><span style="font-weight:900;color:var(--text-muted);">${rest}</span></div><div class="visual-caption">${t('visPemdasCap')}</div>`;
       }
     }
 
+    /* ================================================================
+       BILINGUAL OFFLINE PEDAGOGICAL ENGINE (EN & AR)
+       ================================================================ */
     function buildOfflineTutorReply(intent, userText, problem) {
+      const ar = state.lang === 'ar';
       const m = problem ? problem.meta : null;
       const eq = problem ? problem.equation : '';
 
@@ -2142,71 +2518,174 @@
         if (m.op === '+') {
           if (m.tenFrame) {
             const need = 10 - m.a;
-            return `Great question! 💡 Let's make a friendly 10 first:\nStart at ${m.a}. You only need ${need} more to reach 10.\nSplit ${m.b} into ${need} and ${m.b - need}, then add 10 + ${m.b - need}!`;
+            return ar
+              ? `سؤال ذكي! 💡 لنكوّن العدد 10 أولاً:\nنبدأ من ${m.a}، نحتاج ${need} فقط لنصل إلى 10.\nقسّم ${m.b} إلى ${need} و ${m.b - need}، ثم اجمع 10 + ${m.b - need}!`
+              : `Great question! 💡 Let's make a friendly 10 first:\nStart at ${m.a}. You only need ${need} more to reach 10.\nSplit ${m.b} into ${need} and ${m.b - need}, then add 10 + ${m.b - need}!`;
           }
-          if (m.twoDigit) return `💡 Try adding the TENS first, then the ONES!\nTens: ${Math.floor(m.a/10)*10} + ${Math.floor(m.b/10)*10}\nOnes: ${m.a%10} + ${m.b%10}\nNow put them together!`;
-          return `💡 Start with the bigger number (${Math.max(m.a, m.b)}) in your head, then count up ${Math.min(m.a, m.b)} more! You can also tap the pictures above to count!`;
+          if (m.twoDigit) {
+            return ar
+              ? `💡 جرّب جمع العشرات أولاً ثم الآحاد!\nالعشرات: ${Math.floor(m.a/10)*10} + ${Math.floor(m.b/10)*10}\nالآحاد: ${m.a%10} + ${m.b%10}\nوالآن اجمعهما معاً!`
+              : `💡 Try adding the TENS first, then the ONES!\nTens: ${Math.floor(m.a/10)*10} + ${Math.floor(m.b/10)*10}\nOnes: ${m.a%10} + ${m.b%10}\nNow put them together!`;
+          }
+          const arStep = (n) => n === 1 ? 'خطوة واحدة' : n === 2 ? 'خطوتين' : `${n} خطوات`;
+          return ar
+            ? `💡 ابدأ بالعدد الأكبر (${Math.max(m.a, m.b)}) في عقلك، ثم عدّ للأمام ${arStep(Math.min(m.a, m.b))}! يمكنك أيضاً الضغط على الصور بالأعلى للعدّ!`
+            : `💡 Start with the bigger number (${Math.max(m.a, m.b)}) in your head, then count up ${Math.min(m.a, m.b)} more! You can also tap the pictures above to count!`;
         }
         if (m.op === '-') {
-          if (m.twoDigit) return `💡 Try hopping down by tens first, then by ones!\nStart at ${m.a}, subtract ${Math.floor(m.b/10)*10}, and then take away ${m.b%10} more.`;
-          return `💡 Start at ${m.a} and count backwards ${m.b} hops — or ask yourself: "${m.b} plus WHAT makes ${m.a}?"`;
+          const arStep = (n) => n === 1 ? 'خطوة واحدة' : n === 2 ? 'خطوتين' : `${n} خطوات`;
+          if (m.twoDigit) {
+            return ar
+              ? `💡 جرّب القفز للخلف بالعشرات أولاً ثم بالآحاد!\nابدأ من ${m.a}، اطرح ${Math.floor(m.b/10)*10}، ثم اطرح ${m.b%10}.`
+              : `💡 Try hopping down by tens first, then by ones!\nStart at ${m.a}, subtract ${Math.floor(m.b/10)*10}, and then take away ${m.b%10} more.`;
+          }
+          return ar
+            ? `💡 ابدأ عند ${m.a} وعدّ للخلف ${arStep(m.b)} — أو اسأل نفسك: "${m.b} زائد كم يساوي ${m.a}؟"`
+            : `💡 Start at ${m.a} and count backwards ${m.b} hops — or ask yourself: "${m.b} plus WHAT makes ${m.a}?"`;
         }
-        if (m.op === '*') return `💡 Think of ${m.a} × ${m.b} as ${m.a} groups of ${m.b}!\nTry skip-counting by ${m.b}: ${Array.from({length: Math.min(3, m.a)}, (_, i) => (i+1)*m.b).join(', ')}... keep going for ${m.a} steps!`;
-        if (m.op === '/') return `💡 Flip it into a times-table clue!\nAsk: "${m.b} times WHAT number equals ${m.a}?"`;
-        if (m.op === '/R') return `💡 How many full times does ${m.b} fit inside ${m.a} without going over?\nOnce you find ${m.b} × ___, see how many are left over for R!`;
-        if (m.op === 'frac+') return `💡 Look at the pizza! Both fractions have the SAME bottom number (${m.den}), so keep ${m.den} on the bottom and just add the top slices: ${m.n1} + ${m.n2}!`;
-        if (m.op === 'mystery') return `💡 To find the mystery number in ? + ${m.b} = ${m.total}, count up from ${m.b} until you hit ${m.total}!`;
-        if (m.op === 'pattern') return `💡 Find the secret jump between ${m.seq[0]} and ${m.seq[1]} (+${m.step}). Add that same jump to ${m.seq[m.seq.length - 1]}!`;
-        if (m.op === 'pemdas1') return `💡 Always solve inside the parentheses first: what is ${m.a} + ${m.b}? Then multiply that answer by ${m.c}!`;
-        if (m.op === 'pemdas2') return `💡 Multiplication goes BEFORE addition! First find ${m.b} × ${m.c}, then add ${m.a}!`;
+        if (m.op === '*') {
+          const skip = Array.from({length: Math.min(3, m.a)}, (_, i) => (i+1)*m.b).join('، ');
+          return ar
+            ? `💡 تخيّل ${m.a} × ${m.b} مثل ${m.a} مجموعات في كل منها ${m.b}!\nجرّب العدّ القفزي بمقدار ${m.b}: ${skip}... واصل حتى ${m.a} خطوات!`
+            : `💡 Think of ${m.a} × ${m.b} as ${m.a} groups of ${m.b}!\nTry skip-counting by ${m.b}: ${skip}... keep going for ${m.a} steps!`;
+        }
+        if (m.op === '/') {
+          return ar
+            ? `💡 اقلبها إلى مسألة ضرب!\nاسأل نفسك: "${m.b} ضرب أي عدد يساوي ${m.a}؟"`
+            : `💡 Flip it into a times-table clue!\nAsk: "${m.b} times WHAT number equals ${m.a}?"`;
+        }
+        if (m.op === '/R') {
+          return ar
+            ? `💡 كم مرة كاملة يتسع العدد ${m.b} داخل ${m.a} دون أن يتجاوزه؟\nبعد أن تجد الناتج، احسب كم يتبقّى للباقي (R)!`
+            : `💡 How many full times does ${m.b} fit inside ${m.a} without going over?\nOnce you find ${m.b} × ___, see how many are left over for R!`;
+        }
+        if (m.op === 'frac+') {
+          return ar
+            ? `💡 انظر إلى البيتزا! المقام (العدد السفلي) متشابه (${m.den})، لذا أبقِ ${m.den} في الأسفل واجمع البسطين فقط: ${m.n1} + ${m.n2}!`
+            : `💡 Look at the pizza! Both fractions have the SAME bottom number (${m.den}), so keep ${m.den} on the bottom and just add the top slices: ${m.n1} + ${m.n2}!`;
+        }
+        if (m.op === 'mystery') {
+          return ar
+            ? `💡 لإيجاد العدد المجهول في ? + ${m.b} = ${m.total}، عدّ من ${m.b} حتى تصل إلى ${m.total}!`
+            : `💡 To find the mystery number in ? + ${m.b} = ${m.total}, count up from ${m.b} until you hit ${m.total}!`;
+        }
+        if (m.op === 'pattern') {
+          return ar
+            ? `💡 اكتشف القفزة السرية بين ${m.seq[0]} و ${m.seq[1]} (+${m.step})، ثم أضفها إلى ${m.seq[m.seq.length - 1]}!`
+            : `💡 Find the secret jump between ${m.seq[0]} and ${m.seq[1]} (+${m.step}). Add that same jump to ${m.seq[m.seq.length - 1]}!`;
+        }
+        if (m.op === 'pemdas1') {
+          return ar
+            ? `💡 احسب ما داخل الأقواس أولاً: كم يساوي ${m.a} + ${m.b}؟ ثم اضرب الناتج في ${m.c}!`
+            : `💡 Always solve inside the parentheses first: what is ${m.a} + ${m.b}? Then multiply that answer by ${m.c}!`;
+        }
+        if (m.op === 'pemdas2') {
+          return ar
+            ? `💡 الضرب يسبق الجمع دائماً! احسب أولاً ${m.b} × ${m.c}، ثم أضف ${m.a}!`
+            : `💡 Multiplication goes BEFORE addition! First find ${m.b} × ${m.c}, then add ${m.a}!`;
+        }
       }
 
       if (intent === 'steps' && m) {
         if (m.op === '+') {
           if (m.twoDigit) {
             const t1 = Math.floor(m.a/10)*10, o1 = m.a%10, t2 = Math.floor(m.b/10)*10, o2 = m.b%10;
-            return `🪜 Step-by-Step for ${eq}\n1. Add the tens: ${t1} + ${t2} = ${t1 + t2}\n2. Add the ones: ${o1} + ${o2} = ${o1 + o2}\n3. Combine them: ${t1 + t2} + ${o1 + o2} = ${m.ans}!\nNow try entering it!`;
+            return ar
+              ? `🪜 خطوة بخطوة لحل ${eq}\n1. اجمع العشرات: ${t1} + ${t2} = ${t1 + t2}\n2. اجمع الآحاد: ${o1} + ${o2} = ${o1 + o2}\n3. اجمع الناتجين: ${t1 + t2} + ${o1 + o2} = ${m.ans}! 🌟`
+              : `🪜 Step-by-Step for ${eq}\n1. Add the tens: ${t1} + ${t2} = ${t1 + t2}\n2. Add the ones: ${o1} + ${o2} = ${o1 + o2}\n3. Combine them: ${t1 + t2} + ${o1 + o2} = ${m.ans}!`;
           }
-          return `🪜 Step-by-Step for ${eq}\n1. Start at ${m.a}.\n2. Count up ${m.b} more: ${Array.from({length: m.b}, (_, i) => m.a + i + 1).join(', ')}.\n3. You land on ${m.ans}! 🌟`;
+          const seq = Array.from({length: m.b}, (_, i) => m.a + i + 1).join(', ');
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. نبدأ من ${m.a}.\n2. نعدّ للأمام ${m.b} خطوات: ${seq}.\n3. نصل إلى ${m.ans}! 🌟`
+            : `🪜 Step-by-Step for ${eq}\n1. Start at ${m.a}.\n2. Count up ${m.b} more: ${seq}.\n3. You land on ${m.ans}! 🌟`;
         }
-        if (m.op === '-') return `🪜 Step-by-Step for ${eq}\n1. Start at ${m.a}.\n2. Take away ${m.b} step by step.\n3. Check by adding back: ${m.ans} + ${m.b} = ${m.a}! So the answer is ${m.ans}.`;
+        if (m.op === '-') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. ابدأ من ${m.a}.\n2. اطرح ${m.b} تدريجياً.\n3. للتحقق اجمع: ${m.ans} + ${m.b} = ${m.a}، إذن الإجابة ${m.ans}!`
+            : `🪜 Step-by-Step for ${eq}\n1. Start at ${m.a}.\n2. Take away ${m.b} step by step.\n3. Check by adding back: ${m.ans} + ${m.b} = ${m.a}! So the answer is ${m.ans}.`;
+        }
         if (m.op === '*') {
           const skip = Array.from({length: m.a}, (_, i) => (i + 1) * m.b).join(', ');
-          return `🪜 Step-by-Step for ${eq}\n1. We need ${m.a} groups of ${m.b}.\n2. Skip-count by ${m.b}: ${skip}.\n3. The ${m.a}th number is ${m.ans}! 🎯`;
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. لدينا ${m.a} مجموعات في كل منها ${m.b}.\n2. العدّ القفزي بمقدار ${m.b}: ${skip}.\n3. العدد رقم ${m.a} هو ${m.ans}! 🎯`
+            : `🪜 Step-by-Step for ${eq}\n1. We need ${m.a} groups of ${m.b}.\n2. Skip-count by ${m.b}: ${skip}.\n3. The ${m.a}th number is ${m.ans}! 🎯`;
         }
-        if (m.op === '/') return `🪜 Step-by-Step for ${eq}\n1. Split ${m.a} evenly into ${m.b} baskets.\n2. Check with multiplication: ${m.b} × ${m.ans} = ${m.a}.\n3. Each basket gets ${m.ans}! 🐬`;
-        if (m.op === '/R') return `🪜 Step-by-Step for ${eq}\n1. ${m.b} × ${m.q} = ${m.b * m.q} (closest without going over ${m.a}).\n2. Leftovers: ${m.a} − ${m.b * m.q} = ${m.rem}.\n3. Answer: ${m.q} R ${m.rem}!`;
-        if (m.op === 'frac+') return `🪜 Step-by-Step for ${eq}\n1. Bottom numbers match (${m.den}), so keep ${m.den}.\n2. Add the tops: ${m.n1} + ${m.n2} = ${m.sumN}.\n3. Total pizza: ${m.sumN}/${m.den}! 🍕`;
-        if (m.op === 'mystery') return `🪜 Step-by-Step for ${eq}\n1. Undo + ${m.b} by subtracting: ${m.total} − ${m.b} = ${m.x}.\n2. Double-check: ${m.x} + ${m.b} = ${m.total} ✅`;
-        if (m.op === 'pattern') return `🪜 Step-by-Step for ${eq}\n1. Notice each step adds +${m.step}.\n2. Last number is ${m.seq[m.seq.length - 1]}.\n3. ${m.seq[m.seq.length - 1]} + ${m.step} = ${m.ans}!`;
-        if (m.op === 'pemdas1') return `🪜 Step-by-Step for ${eq}\n1. Parentheses first: ${m.a} + ${m.b} = ${m.a + m.b}.\n2. Multiply: ${m.a + m.b} × ${m.c} = ${m.ans}!`;
-        if (m.op === 'pemdas2') return `🪜 Step-by-Step for ${eq}\n1. Multiply first: ${m.b} × ${m.c} = ${m.b * m.c}.\n2. Then add ${m.a}: ${m.a} + ${m.b * m.c} = ${m.ans}!`;
+        if (m.op === '/') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. وزّع ${m.a} بالتساوي على ${m.b} سلال.\n2. تأكّد بالضرب: ${m.b} × ${m.ans} = ${m.a}.\n3. تحصل كل سلة على ${m.ans}! 🐬`
+            : `🪜 Step-by-Step for ${eq}\n1. Split ${m.a} evenly into ${m.b} baskets.\n2. Check with multiplication: ${m.b} × ${m.ans} = ${m.a}.\n3. Each basket gets ${m.ans}! 🐬`;
+        }
+        if (m.op === '/R') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. ${m.b} × ${m.q} = ${m.b * m.q} (أقرب ناتج دون تجاوز ${m.a}).\n2. الباقي: ${m.a} − ${m.b * m.q} = ${m.rem}.\n3. الإجابة: ${m.q} R ${m.rem}!`
+            : `🪜 Step-by-Step for ${eq}\n1. ${m.b} × ${m.q} = ${m.b * m.q} (closest without going over ${m.a}).\n2. Leftovers: ${m.a} − ${m.b * m.q} = ${m.rem}.\n3. Answer: ${m.q} R ${m.rem}!`;
+        }
+        if (m.op === 'frac+') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. المقام متساوٍ (${m.den}) فنحتفظ به.\n2. نجمع البسطين: ${m.n1} + ${m.n2} = ${m.sumN}.\n3. الناتج: ${m.sumN}/${m.den}! 🍕`
+            : `🪜 Step-by-Step for ${eq}\n1. Bottom numbers match (${m.den}), so keep ${m.den}.\n2. Add the tops: ${m.n1} + ${m.n2} = ${m.sumN}.\n3. Total pizza: ${m.sumN}/${m.den}! 🍕`;
+        }
+        if (m.op === 'mystery') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. اعكس الجمع بالطرح: ${m.total} − ${m.b} = ${m.x}.\n2. تحقّق: ${m.x} + ${m.b} = ${m.total} ✅`
+            : `🪜 Step-by-Step for ${eq}\n1. Undo + ${m.b} by subtracting: ${m.total} − ${m.b} = ${m.x}.\n2. Double-check: ${m.x} + ${m.b} = ${m.total} ✅`;
+        }
+        if (m.op === 'pattern') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. كل خطوة تزيد بمقدار +${m.step}.\n2. آخر عدد هو ${m.seq[m.seq.length - 1]}.\n3. ${m.seq[m.seq.length - 1]} + ${m.step} = ${m.ans}!`
+            : `🪜 Step-by-Step for ${eq}\n1. Notice each step adds +${m.step}.\n2. Last number is ${m.seq[m.seq.length - 1]}.\n3. ${m.seq[m.seq.length - 1]} + ${m.step} = ${m.ans}!`;
+        }
+        if (m.op === 'pemdas1') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. الأقواس أولاً: ${m.a} + ${m.b} = ${m.a + m.b}.\n2. الضرب ثانياً: ${m.a + m.b} × ${m.c} = ${m.ans}!`
+            : `🪜 Step-by-Step for ${eq}\n1. Parentheses first: ${m.a} + ${m.b} = ${m.a + m.b}.\n2. Multiply: ${m.a + m.b} × ${m.c} = ${m.ans}!`;
+        }
+        if (m.op === 'pemdas2') {
+          return ar
+            ? `🪜 خطوة بخطوة لحل ${eq}\n1. الضرب أولاً: ${m.b} × ${m.c} = ${m.b * m.c}.\n2. ثم نضيف ${m.a}: ${m.a} + ${m.b * m.c} = ${m.ans}!`
+            : `🪜 Step-by-Step for ${eq}\n1. Multiply first: ${m.b} × ${m.c} = ${m.b * m.c}.\n2. Then add ${m.a}: ${m.a} + ${m.b * m.c} = ${m.ans}!`;
+        }
       }
 
       if (intent === 'story' && m) {
-        if (m.op === '+') return `🎨 Imagine you have ${m.a} shiny marbles in your left pocket and you find ${m.b} more on a treasure hunt! Put them together to see how many marbles you have now!`;
-        if (m.op === '-') return `🎨 Imagine ${m.a} friendly frogs sitting on a log. Splash! ${m.b} frogs jump into the pond. How many frogs are still chilling on the log?`;
-        if (m.op === '*') return `🎨 Imagine ${m.a} space rockets, and each rocket carries ${m.b} astronauts! How many astronauts are flying to the moon together?`;
-        if (m.op === '/' || m.op === '/R') return `🎨 Imagine sharing ${m.a} warm cookies fairly among ${m.b} hungry puppies! How many cookies does each puppy get${m.op === '/R' ? ' (and how many extra cookies are left on the plate)' : ''}?`;
-        if (m.op === 'frac+') return `🎨 A giant pizza is cut into ${m.den} equal slices! You eat ${m.n1} slices and your friend eats ${m.n2} slices. What fraction of the pizza did you both eat?`;
-        return `🎨 Picture this problem like a puzzle lock! Crack the clue step by step and the treasure chest opens!`;
+        if (m.op === '+') return ar
+          ? `🎨 تخيّل أن في جيبك ${m.a} كرات زجاجية لامعة، ثم وجدت ${m.b} كرات أخرى في رحلة البحث عن الكنز! كم كرة أصبحت لديك الآن؟`
+          : `🎨 Imagine you have ${m.a} shiny marbles in your left pocket and you find ${m.b} more on a treasure hunt! Put them together to see how many marbles you have now!`;
+        if (m.op === '-') return ar
+          ? `🎨 تخيّل ${m.a} ضفادع لطيفة تجلس على جذع شجرة. طش! قفزت ${m.b} ضفادع إلى البحيرة. كم ضفدعة بقيت على الجذع؟`
+          : `🎨 Imagine ${m.a} friendly frogs sitting on a log. Splash! ${m.b} frogs jump into the pond. How many frogs are still chilling on the log?`;
+        if (m.op === '*') return ar
+          ? `🎨 تخيّل ${m.a} صواريخ فضائية، وفي كل صاروخ ${m.b} روّاد فضاء! كم رائد فضاء يسافر إلى القمر معاً؟`
+          : `🎨 Imagine ${m.a} space rockets, and each rocket carries ${m.b} astronauts! How many astronauts are flying to the moon together?`;
+        if (m.op === '/' || m.op === '/R') return ar
+          ? `🎨 تخيّل توزيع ${m.a} قطعة بسكويت دافئة بالتساوي على ${m.b} جراء صغيرة! كم قطعة يأخذ كل جرو${m.op === '/R' ? ' (وكم قطعة تتبقى في الطبق)' : ''}؟`
+          : `🎨 Imagine sharing ${m.a} warm cookies fairly among ${m.b} hungry puppies! How many cookies does each puppy get${m.op === '/R' ? ' (and how many extra cookies are left on the plate)' : ''}?`;
+        if (m.op === 'frac+') return ar
+          ? `🎨 بيتزا عملاقة مقطّعة إلى ${m.den} شرائح متساوية! أكلتَ ${m.n1} شرائح وأكل صديقك ${m.n2} شرائح. ما الكسر الذي أكلتماه معاً؟`
+          : `🎨 A giant pizza is cut into ${m.den} equal slices! You eat ${m.n1} slices and your friend eats ${m.n2} slices. What fraction of the pizza did you both eat?`;
+        return ar
+          ? `🎨 تخيّل هذه المسألة مثل قفل صندوق كنز! فكّ الشفرة خطوة بخطوة وسيُفتح الصندوق!`
+          : `🎨 Picture this problem like a puzzle lock! Crack the clue step by step and the treasure chest opens!`;
       }
 
       const cleaned = (userText || '').trim();
       const exprMatch = cleaned.match(/(\d+)\s*([+\-xX*÷/])\s*(\d+)/);
       if (exprMatch) {
         const x = parseInt(exprMatch[1], 10), rawOp = exprMatch[2], y = parseInt(exprMatch[3], 10);
-        if (rawOp === '+') return `🦉 Let's solve ${x} + ${y} together!\nStart at ${x} and add ${y}: ${x} + ${y} = ${x + y}! Want to try one yourself?`;
-        if (rawOp === '-') return `🦉 Let's solve ${x} − ${y}!\nStart at ${x} and hop back ${y}: ${x} − ${y} = ${x - y}!`;
-        if (rawOp === 'x' || rawOp === 'X' || rawOp === '*') return `🦉 ${x} × ${y} means ${x} groups of ${y}!\nThat equals ${x * y}. Cool pattern, right?`;
+        if (rawOp === '+') return ar ? `🦉 لنحل ${x} + ${y} معاً!\nنبدأ من ${x} ونضيف ${y}: الناتج هو ${x + y}!` : `🦉 Let's solve ${x} + ${y} together!\nStart at ${x} and add ${y}: ${x} + ${y} = ${x + y}!`;
+        if (rawOp === '-') return ar ? `🦉 لنحل ${x} − ${y}!\nنبدأ من ${x} ونقفز للخلف ${y}: الناتج هو ${x - y}!` : `🦉 Let's solve ${x} − ${y}!\nStart at ${x} and hop back ${y}: ${x} − ${y} = ${x - y}!`;
+        if (rawOp === 'x' || rawOp === 'X' || rawOp === '*') return ar ? `🦉 ${x} × ${y} يعني ${x} مجموعات في كل منها ${y}!\nالناتج يساوي ${x * y}. نمط رائع!` : `🦉 ${x} × ${y} means ${x} groups of ${y}!\nThat equals ${x * y}. Cool pattern, right?`;
         if ((rawOp === '÷' || rawOp === '/') && y !== 0) {
           const q = Math.floor(x / y), r = x % y;
+          if (ar) return r === 0 ? `🦉 توزيع ${x} على ${y} مجموعات متساوية يعطي ${q} في كل مجموعة (${y} × ${q} = ${x})!` : `🦉 العدد ${y} يتكرر في ${x} تماماً ${q} مرات (${y} × ${q} = ${y * q}) والباقي ${r}: ${q} R ${r}!`;
           return r === 0 ? `🦉 Sharing ${x} into ${y} equal groups gives ${q} in each group (${y} × ${q} = ${x})!` : `🦉 ${y} fits into ${x} exactly ${q} times (${y} × ${q} = ${y * q}), with ${r} left over: ${q} R ${r}!`;
         }
       }
-      if (/hint|help|stuck|hard/i.test(cleaned)) return buildOfflineTutorReply('hint', '', problem);
-      if (/step|explain|how|why/i.test(cleaned)) return buildOfflineTutorReply('steps', '', problem);
-      return `🦉 Hoot! I'm right here to help with ${eq || 'math'}!\nTap "💡 Give Hint", "🪜 Show Steps", or ask me any calculation like "7 × 8" or "how do I add 24 + 15?"\n(Tip: Click "⚙️ Model" above anytime to connect Ollama, LM Studio, Chrome Nano, WebGPU, or Gemini/OpenAI for full conversational AI!)`;
+      if (/hint|help|stuck|hard|تلميح|مساعدة|ساعد|صعب/i.test(cleaned)) return buildOfflineTutorReply('hint', '', problem);
+      if (/step|explain|how|why|خطو|اشرح|كيف|لماذا/i.test(cleaned)) return buildOfflineTutorReply('steps', '', problem);
+      return ar
+        ? `🦉 أهلاً يا بطل! أنا هنا لمساعدتك في ${eq || 'الرياضيات'}!\nاضغط "💡 تلميح" أو "🪜 خطوة بخطوة"، أو اسألني أي عملية مثل "7 × 8" أو "كيف أجمع 24 + 15؟"\n(نصيحة: اضغط "⚙️ النموذج" لربط Ollama أو LM Studio أو WebGPU أو Gemini/OpenAI!)`
+        : `🦉 Hoot! I'm right here to help with ${eq || 'math'}!\nTap "💡 Give Hint", "🪜 Show Steps", or ask me any calculation like "7 × 8" or "how do I add 24 + 15?"\n(Tip: Click "⚙️ Model" above anytime to connect Ollama, LM Studio, Chrome Nano, WebGPU, or Gemini/OpenAI for full conversational AI!)`;
     }
 
     const AI_PRESETS = {
@@ -2237,12 +2716,16 @@
       };
       const lvl = ALL_LEVELS.find(l => l.id === state.currentLevelId);
       const prob = state.currentProblem;
+      const langRule = state.lang === 'ar'
+        ? 'IMPORTANT: Reply strictly in simple, warm, child-friendly Modern Standard Arabic (العربية الفصحى المبسطة للأطفال). Call yourself "بيب".'
+        : 'Reply in warm, simple, child-friendly English. Call yourself "Pip".';
       return [
-        `You are Pip, a joyful, patient owl math tutor teaching a child aged ${age}.`,
+        `You are a joyful, patient owl math tutor teaching a child aged ${age}.`,
+        langRule,
         styleMap[state.ai.style] || styleMap.socratic,
         `Keep replies short (3-5 short lines), cheerful, encouraging, and easy for a child to read. Use plain text and simple emojis (no LaTeX backslashes).`,
-        lvl ? `Current level: Level ${lvl.id} (${lvl.name} — ${lvl.desc}).` : '',
-        prob ? `Current math problem on screen: ${prob.story ? prob.story + ' ' : ''}${prob.equation} (Correct answer for your reference only: ${prob.answer}).` : ''
+        lvl ? `Current level: Level ${lvl.id} (${loc(lvl.name)} — ${loc(lvl.desc)}).` : '',
+        prob ? `Current math problem on screen: ${prob.story ? loc(prob.story) + ' ' : ''}${prob.equation} (Correct answer for your reference only: ${prob.answer}).` : ''
       ].filter(Boolean).join(' ');
     }
 
@@ -2262,25 +2745,25 @@
         ? { model, stream: false, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] }
         : { model, temperature: 0.6, max_tokens: 240, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] };
       const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      if (!res.ok) throw new Error(`Local server returned HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (data.message && data.message.content) return data.message.content.trim();
       if (data.choices && data.choices[0]?.message?.content) return data.choices[0].message.content.trim();
-      throw new Error('Unexpected response format from local model server.');
+      throw new Error('Unexpected response format.');
     }
 
     async function callWebLLM(userPrompt, systemPrompt) {
-      if (!webLLMEngine) throw new Error('WebGPU micro model is not loaded yet. Open AI Model Hub and click "Load Micro Model in Browser".');
+      if (!webLLMEngine) throw new Error('WebGPU micro model is not loaded yet.');
       const reply = await webLLMEngine.chat.completions.create({
         messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
         temperature: 0.6, max_tokens: 220
       });
-      return reply.choices[0]?.message?.content?.trim() || 'Hoot! Let us try that together!';
+      return reply.choices[0]?.message?.content?.trim() || '🦉';
     }
 
     async function callOnlineModel(userPrompt, systemPrompt) {
       const key = (state.ai.onlineKey || '').trim();
-      if (!key) throw new Error('Please add your API key in the AI Model Hub first.');
+      if (!key) throw new Error('Missing API key.');
       const preset = state.ai.onlinePreset || 'gemini';
       const endpoint = (state.ai.onlineEndpoint || '').trim();
       const model = (state.ai.onlineModel || '').trim();
@@ -2293,58 +2776,65 @@
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: 0.65, maxOutputTokens: 260 }
+            generationConfig: { temperature: 0.65, maxOutputTokens: 280 }
           })
         });
-        if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
         const data = await res.json();
-        return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || 'Hoot! Try breaking the numbers into smaller pieces!';
+        return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '🦉';
       }
 
       if (preset === 'anthropic' || endpoint.includes('anthropic.com')) {
         const res = await fetch(endpoint || 'https://api.anthropic.com/v1/messages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-          body: JSON.stringify({ model: model || 'claude-haiku-4-5-20251001', max_tokens: 260, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] })
+          body: JSON.stringify({ model: model || 'claude-haiku-4-5-20251001', max_tokens: 280, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] })
         });
-        if (!res.ok) throw new Error(`Anthropic API HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`Anthropic HTTP ${res.status}`);
         const data = await res.json();
-        return data.content?.[0]?.text?.trim() || 'Hoot! Let us solve this together!';
+        return data.content?.[0]?.text?.trim() || '🦉';
       }
 
       const res = await fetch(endpoint || 'https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-        body: JSON.stringify({ model: model || 'gpt-4o-mini', temperature: 0.65, max_tokens: 260, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] })
+        body: JSON.stringify({ model: model || 'gpt-4o-mini', temperature: 0.65, max_tokens: 280, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] })
       });
-      if (!res.ok) throw new Error(`Online API HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`API HTTP ${res.status}`);
       const data = await res.json();
-      return data.choices?.[0]?.message?.content?.trim() || 'Hoot! Let us try together!';
+      return data.choices?.[0]?.message?.content?.trim() || '🦉';
     }
 
     async function askTutor(intent, userText) {
       const problem = state.currentProblem;
       const provider = state.ai.provider;
-      if (provider === 'offline') return { text: buildOfflineTutorReply(intent, userText, problem), source: 'Offline Tutor' };
+      if (provider === 'offline') return { text: buildOfflineTutorReply(intent, userText, problem), source: t('providerOffline') };
 
-      const promptMap = {
-        hint: `Give me a friendly hint for ${problem?.equation || 'this math problem'} without giving away the final answer.`,
-        steps: `Explain step by step how to solve ${problem?.equation || 'this math problem'} so a kid understands the method.`,
-        story: `Turn ${problem?.equation || 'this math problem'} into a short fun story for a child.`
-      };
+      const ar = state.lang === 'ar';
+      const promptMap = ar
+        ? {
+            hint: `أعطني تلميحاً لطيفاً للمسألة ${problem?.equation || ''} بدون كشف الإجابة النهائية.`,
+            steps: `اشرح لي خطوة بخطوة كيف أحل ${problem?.equation || ''} بأسلوب سهل للأطفال.`,
+            story: `حوّل المسألة ${problem?.equation || ''} إلى قصة قصيرة ممتعة لطفل.`
+          }
+        : {
+            hint: `Give me a friendly hint for ${problem?.equation || 'this math problem'} without giving away the final answer.`,
+            steps: `Explain step by step how to solve ${problem?.equation || 'this math problem'} so a kid understands the method.`,
+            story: `Turn ${problem?.equation || 'this math problem'} into a short fun story for a child.`
+          };
       const prompt = promptMap[intent] || userText;
       const sys = buildSystemPrompt();
 
       try {
         let reply = '', source = '';
-        if (provider === 'chrome_ai') { reply = await callChromeAI(prompt, sys); source = 'Chrome Gemini Nano'; }
-        else if (provider === 'local_server') { reply = await callLocalServer(prompt, sys); source = `Local · ${state.ai.localModel}`; }
-        else if (provider === 'webllm') { reply = await callWebLLM(prompt, sys); source = `WebGPU · ${state.ai.webllmModel.split('-')[0]}`; }
-        else if (provider === 'online') { reply = await callOnlineModel(prompt, sys); source = `Online · ${state.ai.onlineModel}`; }
+        if (provider === 'chrome_ai') { reply = await callChromeAI(prompt, sys); source = t('providerChrome'); }
+        else if (provider === 'local_server') { reply = await callLocalServer(prompt, sys); source = t('providerLocal', state.ai.localModel); }
+        else if (provider === 'webllm') { reply = await callWebLLM(prompt, sys); source = t('providerWebgpu', state.ai.webllmModel); }
+        else if (provider === 'online') { reply = await callOnlineModel(prompt, sys); source = t('providerCloud', state.ai.onlineModel); }
         return { text: reply, source };
       } catch (err) {
         const fallback = buildOfflineTutorReply(intent, userText, problem);
-        return { text: `${fallback}\n\n(Note: Couldn't reach ${getProviderLabel()} — ${err.message}. Used Offline Tutor backup!)`, source: 'Offline Backup' };
+        return { text: fallback + t('fallbackNote', getProviderLabel(), err.message), source: t('offlineBackup') };
       }
     }
 
@@ -2352,23 +2842,43 @@
       const lvl = ALL_LEVELS.find(l => l.id === state.currentLevelId) || ALL_LEVELS[0];
       if (state.ai.provider === 'offline') {
         const themes = [
-          { emoji: '🦖', noun: 'baby dinosaurs' },
-          { emoji: '🚀', noun: 'space stars' },
-          { emoji: '🧁', noun: 'berry cupcakes' },
-          { emoji: '🐶', noun: 'playful puppies' }
+          { emoji: '🦖', en: 'baby dinosaurs', ar: 'ديناصورات صغيرة' },
+          { emoji: '🚀', en: 'space stars', ar: 'نجوم فضائية' },
+          { emoji: '🧁', en: 'berry cupcakes', ar: 'قطع كب كيك بالتوت' },
+          { emoji: '🐶', en: 'playful puppies', ar: 'جراء لطيفة' }
         ];
-        const t = pick(themes);
+        const th = pick(themes);
         const p = generateProblemForLevel(lvl.id);
-        if (p.meta && p.meta.op === '+') p.story = `${t.emoji} Pip spotted ${p.meta.a} ${t.noun}, and then ${p.meta.b} more arrived! How many ${t.noun} are there altogether?`;
-        else if (p.meta && p.meta.op === '-') p.story = `${t.emoji} There were ${p.meta.a} ${t.noun} playing, and ${p.meta.b} went to nap. How many ${t.noun} are still playing?`;
-        else if (p.meta && p.meta.op === '*') p.story = `${t.emoji} Imagine ${p.meta.a} magical boxes with ${p.meta.b} ${t.noun} in each! How many ${t.noun} in total?`;
-        else if (p.meta && p.meta.op === '/') p.story = `${t.emoji} Pip wants to share ${p.meta.a} ${t.noun} fairly among ${p.meta.b} friends! How many does each friend get?`;
-        else if (!p.story) p.story = `${t.emoji} Special Spark Quest! Can you solve this puzzle for Pip?`;
-        return { problem: p, source: 'Offline Story Maker' };
+        if (p.visual && p.visual.icon) p.visual.icon = th.emoji;
+        if (p.meta && p.meta.op === '+') {
+          p.story = {
+            en: `${th.emoji} Pip spotted ${p.meta.a} ${th.en}, and then ${p.meta.b} more arrived! How many ${th.en} are there altogether?`,
+            ar: `${th.emoji} رأى بيب ${p.meta.a} ${th.ar}، ثم جاءت ${p.meta.b} أخرى! كم أصبح العدد الإجمالي؟`
+          };
+        } else if (p.meta && p.meta.op === '-') {
+          p.story = {
+            en: `${th.emoji} There were ${p.meta.a} ${th.en} playing, and ${p.meta.b} went to nap. How many ${th.en} are still playing?`,
+            ar: `${th.emoji} كان هناك ${p.meta.a} ${th.ar} تلعب، ثم ذهبت ${p.meta.b} منها لتنام. كم بقي يلعب؟`
+          };
+        } else if (p.meta && p.meta.op === '*') {
+          p.story = {
+            en: `${th.emoji} Imagine ${p.meta.a} magical boxes with ${p.meta.b} ${th.en} in each! How many ${th.en} in total?`,
+            ar: `${th.emoji} تخيّل ${p.meta.a} صناديق سحرية في كل صندوق ${p.meta.b} ${th.ar}! كم المجموع الكلي؟`
+          };
+        } else if (p.meta && p.meta.op === '/') {
+          p.story = {
+            en: `${th.emoji} Pip wants to share ${p.meta.a} ${th.en} fairly among ${p.meta.b} friends! How many does each friend get?`,
+            ar: `${th.emoji} يريد بيب توزيع ${p.meta.a} ${th.ar} بالتساوي على ${p.meta.b} أصدقاء! كم يأخذ كل صديق؟`
+          };
+        } else if (!p.story) {
+          p.story = { en: `${th.emoji} Special Spark Quest! Can you solve this puzzle for Pip?`, ar: `${th.emoji} تحدّي ماث سبارك الخاص! هل يمكنك حل هذا اللغز لبيب؟` };
+        }
+        return { problem: p, source: t('offlineStoryMaker') };
       }
 
-      const sys = `You create fun kid-safe math word problems. Return ONLY valid JSON with keys: "story" (string, 1-2 short sentences with 1 emoji), "equation" (string like "6 × 4 = ?"), "answer" (integer number as string). No markdown fences.`;
-      const userPrompt = `Create 1 fun math word problem for Level ${lvl.id}: ${lvl.name} (${lvl.desc}). Answer must be a single positive whole number.`;
+      const langInst = state.lang === 'ar' ? 'Write the "story" strictly in simple kid-friendly Arabic.' : 'Write the "story" in fun kid-friendly English.';
+      const sys = `You create fun kid-safe math word problems. ${langInst} Return ONLY valid JSON with keys: "story" (string, 1-2 short sentences with 1 emoji), "equation" (string like "6 × 4 = ?"), "answer" (integer number as string). No markdown fences.`;
+      const userPrompt = `Create 1 fun math word problem for Level ${lvl.id}: ${lvl.name.en} (${lvl.desc.en}). Answer must be a single positive whole number.`;
       try {
         let raw = '';
         if (state.ai.provider === 'chrome_ai') raw = await callChromeAI(userPrompt, sys);
@@ -2376,14 +2886,14 @@
         else if (state.ai.provider === 'webllm') raw = await callWebLLM(userPrompt, sys);
         else if (state.ai.provider === 'online') raw = await callOnlineModel(userPrompt, sys);
         const match = raw.match(/\{[\s\S]*\}/);
-        if (!match) throw new Error('Model did not return JSON');
+        if (!match) throw new Error('Invalid JSON');
         const parsed = JSON.parse(match[0]);
         const ansNum = parseInt(String(parsed.answer).replace(/[^0-9-]/g, ''), 10);
-        if (Number.isNaN(ansNum)) throw new Error('Non-numeric answer');
+        if (Number.isNaN(ansNum)) throw new Error('Non-numeric');
         return {
           problem: {
             levelId: lvl.id, branch: lvl.branch === 'mixed' ? 'addition' : lvl.branch, kind: 'number',
-            story: String(parsed.story || '✨ Special AI Math Quest!'),
+            story: String(parsed.story || '✨'),
             equation: String(parsed.equation || '?'), answer: String(ansNum),
             choices: makeChoices(ansNum, 0, 10), visual: null, meta: null
           },
@@ -2398,8 +2908,12 @@
       }
     }
 
-    const STORAGE_KEY = 'mathspark_state_v1';
+    /* ================================================================
+       PERSISTENT STATE & LANGUAGE APPLICATION
+       ================================================================ */
+    const STORAGE_KEY = 'mathspark_state_v2';
     const defaultState = () => ({
+      lang: (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en',
       stars: 0, streak: 0, bestStreak: 0, totalSolved: 0, totalAttempts: 0,
       highestUnlocked: 1, unlockAll: false, levelStars: {},
       branchStats: {
@@ -2422,10 +2936,15 @@
     function loadState() {
       const base = defaultState();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mathspark_state_v1');
         if (raw) {
           const saved = JSON.parse(raw);
-          return { ...base, ...saved, ai: { ...base.ai, ...(saved.ai || {}) }, branchStats: { ...base.branchStats, ...(saved.branchStats || {}) } };
+          return {
+            ...base, ...saved,
+            lang: saved.lang === 'ar' || saved.lang === 'en' ? saved.lang : base.lang,
+            ai: { ...base.ai, ...(saved.ai || {}) },
+            branchStats: { ...base.branchStats, ...(saved.branchStats || {}) }
+          };
         }
       } catch (_) {}
       return base;
@@ -2453,12 +2972,12 @@
 
     function getProviderLabel() {
       const p = state.ai.provider;
-      if (p === 'offline') return 'Offline Tutor';
-      if (p === 'chrome_ai') return 'Chrome Nano';
-      if (p === 'local_server') return `Local · ${state.ai.localModel || 'Micro'}`;
-      if (p === 'webllm') return `WebGPU · ${(state.ai.webllmModel || 'Micro').split('-')[0]}`;
-      if (p === 'online') return `Cloud · ${state.ai.onlineModel || 'AI'}`;
-      return 'Offline Tutor';
+      if (p === 'offline') return t('providerOffline');
+      if (p === 'chrome_ai') return t('providerChrome');
+      if (p === 'local_server') return t('providerLocal', state.ai.localModel);
+      if (p === 'webllm') return t('providerWebgpu', state.ai.webllmModel);
+      if (p === 'online') return t('providerCloud', state.ai.onlineModel);
+      return t('providerOffline');
     }
 
     function checkAndAwardBadges() {
@@ -2471,6 +2990,94 @@
       if ([10, 11, 12].every(id => state.levelStars[id] >= 1)) earn('world4');
       if ([13, 14, 15].every(id => state.levelStars[id] >= 1)) earn('world5');
       if (state.stars >= 25) earn('champion');
+    }
+
+    function applyStaticTranslations() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t('pageTitle');
+
+      $('brand-title').textContent = t('brandTitle');
+      $('brand-sub').textContent = t('brandSub');
+      $('tab-map').textContent = t('tabMap');
+      $('tab-play').textContent = t('tabPlay');
+      $('tab-progress').textContent = t('tabProgress');
+      $('toggle-lang').textContent = t('langSwitch');
+
+      $('hero-greeting').textContent = t('heroTitle');
+      $('hero-desc').textContent = t('heroDesc');
+      $('btn-practice-weak').textContent = t('practiceWeak');
+      $('btn-hero-ai-setup').textContent = t('connectAI');
+
+      $('btn-back-map').textContent = t('backWorlds');
+      $('mode-choices').textContent = t('modeChoices');
+      $('mode-keypad').textContent = t('modeKeypad');
+      $('btn-toggle-visual').textContent = state.showVisuals ? t('visualsOn') : t('visualsOff');
+      $('btn-check-answer').textContent = t('checkAnswer');
+      $('btn-next-question').textContent = t('nextBtn');
+
+      $('tutor-name').textContent = t('tutorName');
+      $('btn-switch-model').textContent = t('modelBtn');
+      $('chip-hint').textContent = t('chipHint');
+      $('chip-steps').textContent = t('chipSteps');
+      $('chip-story').textContent = t('chipStory');
+      $('chip-ai-problem').textContent = t('chipAI');
+      $('chat-input').placeholder = t('chatPlaceholder');
+      $('chat-send-btn').textContent = t('sendBtn');
+
+      $('lbl-mastery-title').textContent = t('masteryTitle');
+      $('btn-progress-weak').textContent = t('trainWeakest');
+      $('lbl-badges-title').textContent = t('badgesTitle');
+      $('lbl-parent-title').textContent = t('parentTitle');
+      $('lbl-unlock-all-check').textContent = t('unlockAllCheck');
+      $('btn-reset-progress').textContent = t('resetProgress');
+
+      $('ai-hub-title').textContent = t('aiHubTitle');
+      $('ai-hub-sub').textContent = t('aiHubSub');
+      $('prov-offline-name').textContent = t('provOfflineName');
+      $('prov-offline-tag').textContent = t('provOfflineTag');
+      $('prov-chrome-name').textContent = t('provChromeName');
+      $('prov-chrome-tag').textContent = t('provChromeTag');
+      $('prov-local-name').textContent = t('provLocalName');
+      $('prov-local-tag').textContent = t('provLocalTag');
+      $('prov-webllm-name').textContent = t('provWebllmName');
+      $('prov-webllm-tag').textContent = t('provWebllmTag');
+      $('prov-online-name').textContent = t('provOnlineName');
+      $('prov-online-tag').textContent = t('provOnlineTag');
+
+      $('offline-callout').innerHTML = t('offlineCallout');
+      $('local-callout').innerHTML = t('localCallout');
+      $('lbl-local-presets').textContent = t('localPresets');
+      $('lbl-local-url').textContent = t('localUrl');
+      $('lbl-local-model').textContent = t('localModel');
+      $('btn-detect-local').textContent = t('detectLocal');
+      $('webllm-callout').innerHTML = t('webllmCallout');
+      $('lbl-webllm-model').textContent = t('webllmModel');
+      $('btn-load-webllm').textContent = t('loadWebllm');
+      $('lbl-online-provider').textContent = t('onlineProvider');
+      $('btn-online-custom').textContent = t('onlineCustom');
+      $('lbl-online-endpoint').textContent = t('onlineEndpoint');
+      $('lbl-online-model').textContent = t('onlineModel');
+      $('lbl-online-key').textContent = t('onlineKey');
+      $('input-online-key').placeholder = t('onlineKeyPlaceholder');
+
+      $('lbl-age').textContent = t('ageLabel');
+      $('opt-age-5').textContent = t('age5');
+      $('opt-age-7').textContent = t('age7');
+      $('opt-age-9').textContent = t('age9');
+      $('opt-age-11').textContent = t('age11');
+      $('lbl-style').textContent = t('styleLabel');
+      $('opt-style-soc').textContent = t('styleSoc');
+      $('opt-style-steps').textContent = t('styleSteps');
+      $('opt-style-story').textContent = t('styleStory');
+
+      $('btn-test-ai').textContent = t('testConn');
+      $('btn-cancel-ai').textContent = t('closeBtn');
+      $('btn-save-ai').textContent = t('saveActivate');
+
+      $('btn-complete-map').textContent = t('completeMap');
+      $('btn-complete-replay').textContent = t('completeReplay');
+      $('btn-complete-next').textContent = t('completeNext');
     }
 
     function updateHeader() {
@@ -2490,16 +3097,35 @@
       document.body.classList.toggle('night-mode', state.nightMode);
       $('toggle-theme').textContent = state.nightMode ? '☀️' : '🌙';
       const nextLvl = Math.min(18, state.highestUnlocked);
-      $('btn-continue-quest').textContent = `▶ Play Level ${nextLvl}`;
+      $('btn-continue-quest').textContent = t('playLevel', nextLvl);
       const hasPracticeData = Object.values(state.branchStats).some(s => s.total >= 2);
       $('btn-practice-weak').style.display = hasPracticeData ? 'inline-flex' : 'none';
-      $('btn-map-unlock-all').textContent = state.unlockAll ? '🔒 Step-by-Step Lock' : '🔓 Unlock All 18';
+      $('btn-map-unlock-all').textContent = state.unlockAll ? t('lockStepsBtn') : t('unlockAllBtn');
+    }
+
+    function refreshAllViewsForLanguage() {
+      chromeAISession = null;
+      applyStaticTranslations();
+      updateHeader();
+      renderWorldsMap();
+      renderProgressView();
+      if (state.currentProblem) {
+        const lvl = ALL_LEVELS.find(l => l.id === state.currentLevelId) || ALL_LEVELS[0];
+        const p = state.currentProblem;
+        $('arena-level-badge').textContent = state.weakPracticeMode
+          ? t('focusTag', loc(BRANCH_META[p.branch]?.label) || 'Math')
+          : t('levelTag', lvl.id, loc(lvl.name));
+        const storyEl = $('problem-story');
+        if (p.story) { storyEl.textContent = loc(p.story); storyEl.classList.remove('hidden'); }
+        renderVisualManipulative(p);
+      }
+      if ($('modal-ai-hub').classList.contains('open')) checkChromeAISupport();
     }
 
     function switchView(viewName, skipAutoStart = false) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       $(`view-${viewName}`).classList.add('active');
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === viewName));
+      document.querySelectorAll('.nav-tab').forEach(tEl => tEl.classList.toggle('active', tEl.dataset.view === viewName));
       if (viewName === 'map') renderWorldsMap();
       if (viewName === 'progress') renderProgressView();
       if (viewName === 'play' && !skipAutoStart && !state.currentProblem) startLevel(state.currentLevelId);
@@ -2514,9 +3140,9 @@
           const stars = state.levelStars[lvl.id] || 0;
           const starStr = stars > 0 ? '⭐'.repeat(stars) + '☆'.repeat(3 - stars) : (unlocked ? '☆☆☆' : '🔒');
           const isCurrent = lvl.id === state.highestUnlocked;
-          return `<button class="level-tile ${unlocked ? '' : 'locked'} ${isCurrent ? 'current' : ''}" style="--world-color:${world.color};" data-level-id="${lvl.id}" ${unlocked ? '' : 'disabled'} type="button"><div class="level-top"><span class="level-num">Level ${lvl.id}</span><span class="level-stars" aria-label="${stars} stars">${starStr}</span></div><div class="level-name">${lvl.name}</div><div class="level-desc">${lvl.desc}</div><div class="level-example"><span>${lvl.example}</span><span>${unlocked ? 'Play →' : 'Unlock previous'}</span></div></button>`;
+          return `<button class="level-tile ${unlocked ? '' : 'locked'} ${isCurrent ? 'current' : ''}" style="--world-color:${world.color};" data-level-id="${lvl.id}" ${unlocked ? '' : 'disabled'} type="button"><div class="level-top"><span class="level-num">${t('levelNum', lvl.id)}</span><span class="level-stars" aria-label="${stars} stars">${starStr}</span></div><div class="level-name">${loc(lvl.name)}</div><div class="level-desc">${loc(lvl.desc)}</div><div class="level-example"><span class="math-ltr">${lvl.example}</span><span>${unlocked ? t('playArrow') : t('unlockPrev')}</span></div></button>`;
         }).join('');
-        return `<section class="world-card"><div class="world-header"><div class="world-title-group"><div class="world-badge" style="background:${world.color};">${world.icon}</div><div><h3 class="world-name">${world.name}</h3><div class="world-sub">${world.subtitle}</div></div></div><div class="world-progress-pill">⭐ ${earnedInWorld} / 9 Stars</div></div><div class="levels-grid">${tiles}</div></section>`;
+        return `<section class="world-card"><div class="world-header"><div class="world-title-group"><div class="world-badge" style="background:${world.color};">${world.icon}</div><div><h3 class="world-name">${loc(world.name)}</h3><div class="world-sub">${loc(world.subtitle)}</div></div></div><div class="world-progress-pill">${t('starsOf9', earnedInWorld)}</div></div><div class="levels-grid">${tiles}</div></section>`;
       }).join('');
       container.querySelectorAll('.level-tile:not(.locked)').forEach(btn => {
         btn.addEventListener('click', () => startLevel(parseInt(btn.dataset.levelId, 10)));
@@ -2550,7 +3176,11 @@
       state.weakPracticeMode = weakMode;
       $('chat-log').innerHTML = '';
       setPipMood('happy');
-      addChatMessage('tutor', weakMode ? `🎯 Smart Practice Mode! Let's strengthen ${BRANCH_META[getWeakestBranch()].label} together — you've got this!` : `🦉 Welcome to Level ${lvl.id}: ${lvl.name}! I'm Pip, your math coach. Tap "💡 Give Hint" or ask me anything anytime!`, getProviderLabel());
+      addChatMessage(
+        'tutor',
+        weakMode ? t('welcomeWeak', loc(BRANCH_META[getWeakestBranch()].label)) : t('welcomeLevel', lvl.id, loc(lvl.name)),
+        getProviderLabel()
+      );
       switchView('play', true);
       loadNextProblem();
     }
@@ -2566,12 +3196,14 @@
       } else state.currentProblem = generateProblemForLevel(lvl.id);
 
       const p = state.currentProblem;
-      $('arena-level-badge').textContent = state.weakPracticeMode ? `🎯 Focus Practice · ${BRANCH_META[p.branch]?.label || 'Math'}` : `Level ${lvl.id} · ${lvl.name}`;
+      $('arena-level-badge').textContent = state.weakPracticeMode
+        ? t('focusTag', loc(BRANCH_META[p.branch]?.label) || 'Math')
+        : t('levelTag', lvl.id, loc(lvl.name));
       $('quest-counter').textContent = `${Math.min(state.questIndex + 1, state.questTotal)} / ${state.questTotal}`;
       $('quest-progress-fill').style.width = `${(state.questIndex / state.questTotal) * 100}%`;
 
       const storyEl = $('problem-story');
-      if (p.story) { storyEl.textContent = p.story; storyEl.classList.remove('hidden'); }
+      if (p.story) { storyEl.textContent = loc(p.story); storyEl.classList.remove('hidden'); }
       else storyEl.classList.add('hidden');
 
       $('problem-equation').textContent = p.equation;
@@ -2580,7 +3212,7 @@
       setPipMood('happy');
       renderVisualManipulative(p);
       renderAnswerControls(p);
-      if (state.voiceOn) speakText(p.story ? `${p.story} ${p.equation}` : p.equation);
+      if (state.voiceOn) speakText(p.story ? `${loc(p.story)} ${p.equation}` : p.equation);
     }
 
     let activeInputEl = null;
@@ -2594,17 +3226,17 @@
 
       const slot = $('answer-inputs-slot');
       if (p.kind === 'remainder') {
-        slot.innerHTML = `<input class="answer-field small" id="ans-q" inputmode="numeric" placeholder="?" aria-label="Quotient"/><span style="font-size:1.5rem;font-weight:900;">R</span><input class="answer-field small" id="ans-r" inputmode="numeric" placeholder="?" aria-label="Remainder"/>`;
+        slot.innerHTML = `<input class="answer-field small" id="ans-q" inputmode="numeric" placeholder="?" aria-label="${t('remPlaceholderQ')}"/><span style="font-size:1.5rem;font-weight:900;">R</span><input class="answer-field small" id="ans-r" inputmode="numeric" placeholder="?" aria-label="${t('remPlaceholderR')}"/>`;
         activeInputEl = $('ans-q');
         $('ans-q').addEventListener('focus', () => activeInputEl = $('ans-q'));
         $('ans-r').addEventListener('focus', () => activeInputEl = $('ans-r'));
       } else if (p.kind === 'fraction') {
-        slot.innerHTML = `<input class="answer-field small" id="ans-n" inputmode="numeric" placeholder="?" aria-label="Numerator"/><span style="font-size:1.8rem;font-weight:900;">/</span><input class="answer-field small" id="ans-d" inputmode="numeric" value="${p.answerD}" aria-label="Denominator"/>`;
+        slot.innerHTML = `<input class="answer-field small" id="ans-n" inputmode="numeric" placeholder="?"/><span style="font-size:1.8rem;font-weight:900;">/</span><input class="answer-field small" id="ans-d" inputmode="numeric" value="${p.answerD}"/>`;
         activeInputEl = $('ans-n');
         $('ans-n').addEventListener('focus', () => activeInputEl = $('ans-n'));
         $('ans-d').addEventListener('focus', () => activeInputEl = $('ans-d'));
       } else {
-        slot.innerHTML = `<input class="answer-field" id="ans-main" inputmode="numeric" placeholder="?" aria-label="Your answer"/>`;
+        slot.innerHTML = `<input class="answer-field" id="ans-main" inputmode="numeric" placeholder="?"/>`;
         activeInputEl = $('ans-main');
         $('ans-main').addEventListener('focus', () => activeInputEl = $('ans-main'));
       }
@@ -2651,7 +3283,9 @@
     function evaluateAnswer(given, clickedBtn = null) {
       if (!given) return;
       const p = state.currentProblem;
-      const isCorrect = given.replace(/\s+/g, ' ').trim().toUpperCase() === p.answer.replace(/\s+/g, ' ').trim().toUpperCase();
+      // Convert Arabic-Indic digits if typed on an Arabic keyboard!
+      const latinGiven = given.replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+      const isCorrect = latinGiven.replace(/\s+/g, ' ').trim().toUpperCase() === p.answer.replace(/\s+/g, ' ').trim().toUpperCase();
       state.totalAttempts++;
       if (state.branchStats[p.branch]) state.branchStats[p.branch].total++;
 
@@ -2667,8 +3301,7 @@
         setPipMood('celebrating');
         playTone('correct');
         launchConfetti(42);
-        const praises = ['🌟 Woohoo! Spot on!', '🚀 Boom! You nailed it!', '🎉 Brilliant math thinking!', '🦉 Hoot-hoot! Super smart!', '✨ Spark-tastic answer!'];
-        $('feedback-text').textContent = `${pick(praises)} (${p.equation.replace('?', p.answer)})`;
+        $('feedback-text').textContent = `${pick(t('praises'))} (${p.equation.replace('?', p.answer)})`;
         $('btn-next-question').classList.remove('hidden');
         banner.className = 'feedback-banner show success';
         checkAndAwardBadges();
@@ -2683,12 +3316,12 @@
         $('problem-box').classList.add('shake');
         setPipMood('encouraging');
         playTone('wrong');
-        $('feedback-text').textContent = `Almost! Give it another try — Pip just shared a helpful clue!`;
+        $('feedback-text').textContent = t('retryBanner');
         $('btn-next-question').classList.add('hidden');
         banner.className = 'feedback-banner show retry';
         saveState();
         updateHeader();
-        addChatMessage('tutor', `Nice try! 💪 ${buildOfflineTutorReply('hint', '', p)}`, 'Auto Clue');
+        addChatMessage('tutor', t('autoCluePrefix') + buildOfflineTutorReply('hint', '', p), t('autoClueMeta'));
       }
     }
 
@@ -2712,11 +3345,9 @@
       playTone('celebrate');
       launchConfetti(110);
       $('complete-owl-slot').innerHTML = renderPipSVG('celebrating');
-      $('complete-title').textContent = state.weakPracticeMode ? 'Focus Quest Complete!' : `Level ${lvlId} Complete!`;
+      $('complete-title').textContent = state.weakPracticeMode ? t('focusQuestDone') : t('levelDone', lvlId);
       $('complete-stars').textContent = '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
-      $('complete-summary').textContent = state.questMistakes === 0
-        ? 'Perfect score! Every single calculation was right on the first try!'
-        : `Awesome effort! You solved all ${state.questTotal} math challenges and grew even stronger!`;
+      $('complete-summary').textContent = state.questMistakes === 0 ? t('perfectSummary') : t('effortSummary', state.questTotal);
       $('btn-complete-next').style.display = (!state.weakPracticeMode && lvlId < 18) ? 'inline-flex' : 'none';
       $('modal-complete').classList.add('open');
     }
@@ -2725,20 +3356,20 @@
       const acc = state.totalAttempts > 0 ? `${Math.round((state.totalSolved / state.totalAttempts) * 100)}%` : '—';
       const completedCount = Object.keys(state.levelStars).length;
       $('progress-metrics').innerHTML = `
-        <div class="metric-card"><div class="metric-label">Total Stars Earned</div><div class="metric-val" style="color:#D97706;">⭐ ${state.stars} / 54</div></div>
-        <div class="metric-card"><div class="metric-label">Problems Solved</div><div class="metric-val" style="color:#2E9F5E;">✅ ${state.totalSolved}</div></div>
-        <div class="metric-card"><div class="metric-label">Accuracy Rate</div><div class="metric-val" style="color:#219EBC;">🎯 ${acc}</div></div>
-        <div class="metric-card"><div class="metric-label">Best Streak & Levels</div><div class="metric-val" style="color:#E04F8B;">🔥 ${state.bestStreak} · ${completedCount}/18</div></div>`;
+        <div class="metric-card"><div class="metric-label">${t('metricStars')}</div><div class="metric-val math-ltr" style="color:#D97706;">⭐ ${state.stars} / 54</div></div>
+        <div class="metric-card"><div class="metric-label">${t('metricSolved')}</div><div class="metric-val math-ltr" style="color:#2E9F5E;">✅ ${state.totalSolved}</div></div>
+        <div class="metric-card"><div class="metric-label">${t('metricAcc')}</div><div class="metric-val math-ltr" style="color:#219EBC;">🎯 ${acc}</div></div>
+        <div class="metric-card"><div class="metric-label">${t('metricStreak')}</div><div class="metric-val math-ltr" style="color:#E04F8B;">🔥 ${state.bestStreak} · ${completedCount}/18</div></div>`;
       const weak = getWeakestBranch();
       $('skill-bars-container').innerHTML = Object.entries(BRANCH_META).map(([key, meta]) => {
         const s = state.branchStats[key] || { ok: 0, total: 0 };
         const pct = s.total > 0 ? Math.round((s.ok / s.total) * 100) : 0;
-        const tag = s.total === 0 ? 'Not started yet' : (key === weak && pct < 85 ? 'Needs a little practice' : `${pct}% mastery`);
-        return `<div class="skill-row"><div class="skill-row-head"><span>${meta.label}</span><span style="color:var(--text-muted);">${tag} (${s.ok}/${s.total})</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:${s.total === 0 ? 6 : pct}%;background:${meta.color};"></div></div></div>`;
+        const tag = s.total === 0 ? t('notStarted') : (key === weak && pct < 85 ? t('needsPractice') : t('masteryPct', pct));
+        return `<div class="skill-row"><div class="skill-row-head"><span>${loc(meta.label)}</span><span style="color:var(--text-muted);">${tag} (${s.ok}/${s.total})</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:${s.total === 0 ? 6 : pct}%;background:${meta.color};"></div></div></div>`;
       }).join('');
       $('badges-container').innerHTML = BADGES.map(b => {
         const earned = state.badges.includes(b.id);
-        return `<div class="badge-item ${earned ? 'earned' : ''}"><div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div class="badge-hint">${b.hint}</div></div>`;
+        return `<div class="badge-item ${earned ? 'earned' : ''}"><div class="badge-icon">${b.icon}</div><div class="badge-name">${loc(b.name)}</div><div class="badge-hint">${loc(b.hint)}</div></div>`;
       }).join('');
       $('chk-unlock-all').checked = state.unlockAll;
     }
@@ -2771,15 +3402,12 @@
     async function checkChromeAISupport() {
       const box = $('chrome-ai-status-box');
       const api = window.LanguageModel || (window.ai && window.ai.languageModel);
-      if (!api) {
-        box.innerHTML = '⚠️ <strong>Not detected in this browser.</strong> Chrome Built-in AI (Gemini Nano) works in recent Chrome desktop builds with the Prompt API enabled. You can use <strong>Local Server (Ollama/LM Studio)</strong>, <strong>Online Models</strong>, or the <strong>Built-in Offline Tutor</strong> right now!';
-        return;
-      }
+      if (!api) { box.innerHTML = t('chromeMissing'); return; }
       try {
         const avail = api.availability ? await api.availability() : (api.capabilities ? (await api.capabilities()).available : 'readily');
-        box.innerHTML = `✅ <strong>Chrome Built-in Micro AI detected!</strong> Availability status: <code>${avail}</code>. Click "Save & Activate" to teach with on-device Gemini Nano!`;
+        box.innerHTML = t('chromeReady', avail);
       } catch (e) {
-        box.innerHTML = `ℹ️ Chrome AI API found, status check returned: ${e.message}`;
+        box.innerHTML = `ℹ️ ${e.message}`;
       }
     }
 
@@ -2787,7 +3415,7 @@
       const url = ($('input-local-url').value || 'http://localhost:11434').replace(/\/+$/, '');
       const resBox = $('ai-test-result');
       resBox.className = 'test-result info';
-      resBox.textContent = '🔍 Checking local server for installed micro models...';
+      resBox.textContent = t('detectChecking');
       try {
         let models = [];
         try {
@@ -2804,14 +3432,14 @@
           sug.innerHTML = models.slice(0, 8).map(m => `<button class="preset-pill" type="button" data-model-pick="${m}">${m}</button>`).join('');
           sug.querySelectorAll('[data-model-pick]').forEach(b => b.addEventListener('click', () => $('input-local-model').value = b.dataset.modelPick));
           resBox.className = 'test-result ok';
-          resBox.textContent = `✅ Found ${models.length} installed local model(s): ${models.slice(0, 5).join(', ')}`;
+          resBox.textContent = t('detectFound', models.length, models.slice(0, 5).join(', '));
         } else {
           resBox.className = 'test-result err';
-          resBox.textContent = 'No models returned. Make sure your local server is running and CORS is enabled.';
+          resBox.textContent = t('detectNone');
         }
       } catch (_) {
         resBox.className = 'test-result err';
-        resBox.textContent = `Could not connect to ${url}. Tip: If using Ollama, start with OLLAMA_ORIGINS="*" ollama serve`;
+        resBox.textContent = t('detectErr', url);
       }
     }
 
@@ -2819,23 +3447,23 @@
       const progressEl = $('webllm-progress-text'), resBox = $('ai-test-result');
       if (!navigator.gpu) {
         resBox.className = 'test-result err';
-        resBox.textContent = 'WebGPU is not supported in this browser. Try Chrome/Edge desktop or use Local Server / Offline Tutor.';
+        resBox.textContent = t('webgpuUnsupported');
         return;
       }
       const modelId = $('select-webllm-model').value;
-      progressEl.textContent = 'Loading WebLLM runtime...';
+      progressEl.textContent = '...';
       resBox.className = 'test-result info';
-      resBox.textContent = `Initializing ${modelId} in browser GPU...`;
+      resBox.textContent = t('webgpuLoading', modelId);
       try {
         const webllm = await import('https://esm.run/@mlc-ai/web-llm');
-        webLLMEngine = await webllm.CreateMLCEngine(modelId, { initProgressCallback: (r) => { progressEl.textContent = r.text || 'Loading...'; } });
-        progressEl.textContent = '✅ Ready in browser!';
+        webLLMEngine = await webllm.CreateMLCEngine(modelId, { initProgressCallback: (r) => { progressEl.textContent = r.text || '...'; } });
+        progressEl.textContent = '✅';
         resBox.className = 'test-result ok';
-        resBox.textContent = `✅ ${modelId} loaded locally in WebGPU! Click "Save & Activate".`;
+        resBox.textContent = t('webgpuReady', modelId);
       } catch (err) {
         progressEl.textContent = '';
         resBox.className = 'test-result err';
-        resBox.textContent = `Could not load WebLLM module (${err.message}). If you are inside a restricted preview iframe, open mathspark/index.html directly in your browser to use WebGPU models!`;
+        resBox.textContent = t('testConnErr', err.message);
       }
     }
 
@@ -2858,22 +3486,23 @@
       applyAIDraftToState();
       const box = $('ai-test-result');
       box.className = 'test-result info';
-      box.textContent = '🔌 Sending a quick test greeting to Pip...';
+      box.textContent = t('testingMsg');
       const t0 = performance.now();
       try {
-        const prompt = 'Say a 1-sentence joyful hello to a kid learning math!', sys = buildSystemPrompt();
+        const prompt = state.lang === 'ar' ? 'قل تحية قصيرة ومبهجة من جملة واحدة لطفل يتعلم الرياضيات!' : 'Say a 1-sentence joyful hello to a kid learning math!';
+        const sys = buildSystemPrompt();
         let reply = '';
-        if (state.ai.provider === 'offline') reply = '🦉 Hoot! Built-in Offline Math Tutor is ready to teach right away!';
+        if (state.ai.provider === 'offline') reply = t('testOfflineOk');
         else if (state.ai.provider === 'chrome_ai') reply = await callChromeAI(prompt, sys);
         else if (state.ai.provider === 'local_server') reply = await callLocalServer(prompt, sys);
         else if (state.ai.provider === 'webllm') reply = await callWebLLM(prompt, sys);
         else if (state.ai.provider === 'online') reply = await callOnlineModel(prompt, sys);
         const ms = Math.round(performance.now() - t0);
         box.className = 'test-result ok';
-        box.textContent = `✅ Connected (${ms}ms): "${reply}"`;
+        box.textContent = t('testConnOk', ms, reply);
       } catch (err) {
         box.className = 'test-result err';
-        box.textContent = `❌ Connection failed: ${err.message}`;
+        box.textContent = t('testConnErr', err.message);
       }
     }
 
@@ -2886,22 +3515,29 @@
       $('btn-progress-weak').addEventListener('click', () => startLevel(1, true));
       $('btn-back-map').addEventListener('click', () => switchView('map'));
 
+      $('toggle-lang').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ar' : 'en';
+        saveState();
+        refreshAllViewsForLanguage();
+        playTone('tap');
+      });
+
       $('toggle-sound').addEventListener('click', () => { state.soundOn = !state.soundOn; saveState(); updateHeader(); if (state.soundOn) playTone('tap'); });
-      $('toggle-voice').addEventListener('click', () => { state.voiceOn = !state.voiceOn; saveState(); updateHeader(); if (state.voiceOn) speakText('Voice helper is on!'); });
+      $('toggle-voice').addEventListener('click', () => { state.voiceOn = !state.voiceOn; saveState(); updateHeader(); if (state.voiceOn) speakText(t('voiceOnMsg')); });
       $('toggle-theme').addEventListener('click', () => { state.nightMode = !state.nightMode; saveState(); updateHeader(); });
 
       $('mode-choices').addEventListener('click', () => { state.inputMode = 'choices'; saveState(); applyInputModeUI(); });
       $('mode-keypad').addEventListener('click', () => { state.inputMode = 'keypad'; saveState(); applyInputModeUI(); });
       $('btn-toggle-visual').addEventListener('click', () => {
         state.showVisuals = !state.showVisuals;
-        $('btn-toggle-visual').textContent = state.showVisuals ? '👀 Visuals: ON' : '👀 Visuals: OFF';
+        $('btn-toggle-visual').textContent = state.showVisuals ? t('visualsOn') : t('visualsOff');
         saveState();
         if (state.currentProblem) renderVisualManipulative(state.currentProblem);
       });
       $('btn-read-problem').addEventListener('click', () => {
         if (!state.currentProblem) return;
         const p = state.currentProblem;
-        speakText(p.story ? `${p.story} ${p.equation}` : p.equation);
+        speakText(p.story ? `${loc(p.story)} ${p.equation}` : p.equation);
       });
       $('btn-check-answer').addEventListener('click', () => { if (!state.answeredCurrent) evaluateAnswer(readKeypadAnswer()); });
       $('btn-next-question').addEventListener('click', advanceQuest);
@@ -2922,13 +3558,13 @@
           if (!state.badges.includes('ai_pal')) { state.badges.push('ai_pal'); saveState(); }
           if (action === 'ai_problem') {
             setPipMood('thinking');
-            addChatMessage('child', '✨ Give me a fun story quest!');
+            addChatMessage('child', t('storyQuestAsked'));
             const { problem, source } = await generateAIStoryProblem();
             loadNextProblem(problem);
-            addChatMessage('tutor', `Ta-da! Here's a special story puzzle just for you!`, source);
+            addChatMessage('tutor', t('storyQuestReply'), source);
             return;
           }
-          const labels = { hint: '💡 Give me a hint!', steps: '🪜 Show me the steps!', story: '🎨 Tell me a fun story!' };
+          const labels = { hint: t('chipAskHint'), steps: t('chipAskSteps'), story: t('chipAskStory') };
           addChatMessage('child', labels[action]);
           setPipMood('thinking');
           const { text, source } = await askTutor(action, '');
@@ -2959,7 +3595,7 @@
         applyAIDraftToState();
         $('modal-ai-hub').classList.remove('open');
         playTone('correct');
-        if ($('view-play').classList.contains('active')) addChatMessage('tutor', `🤖 Switched AI brain to ${getProviderLabel()}! Ask me anything!`, 'System');
+        if ($('view-play').classList.contains('active')) addChatMessage('tutor', t('switchedBrain', getProviderLabel()), t('systemMeta'));
       });
       $('btn-test-ai').addEventListener('click', testAIConnection);
       $('btn-detect-local').addEventListener('click', detectLocalModels);
@@ -2986,23 +3622,20 @@
 
       $('chk-unlock-all').addEventListener('change', (e) => { state.unlockAll = e.target.checked; saveState(); updateHeader(); renderWorldsMap(); });
       $('btn-reset-progress').addEventListener('click', () => {
-        if (!confirm('Reset all stars, streaks, and badges? (Your AI model settings will stay saved.)')) return;
-        const keepAI = { ...state.ai };
+        if (!confirm(t('resetConfirm'))) return;
+        const keepAI = { ...state.ai }, keepLang = state.lang;
         state = defaultState();
         state.ai = keepAI;
+        state.lang = keepLang;
         saveState();
-        updateHeader();
-        renderWorldsMap();
-        renderProgressView();
+        refreshAllViewsForLanguage();
       });
     }
 
     $('hero-owl-slot').innerHTML = renderPipSVG('happy');
     $('pip-avatar-slot').innerHTML = renderPipSVG('happy');
-    $('btn-toggle-visual').textContent = state.showVisuals ? '👀 Visuals: ON' : '👀 Visuals: OFF';
     wireEvents();
-    updateHeader();
-    renderWorldsMap();
+    refreshAllViewsForLanguage();
   </script>
 </body>
 </html>
