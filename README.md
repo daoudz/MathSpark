@@ -159,12 +159,22 @@ Open the **🏆 Progress** tab to review:
 
 ---
 
+## Install as an App (PWA) & Tablet Landscape Mode
+
+- **Install from Browser**: Open **⚙️ Settings** in the top bar (or **🏆 Progress → 📲 Install as App**). On Chrome, Edge, and Android tablets, tap **📲 Install App Now** for 1-tap installation with the colorful Pip app icon and offline Service Worker caching. On iPad / iPhone Safari, tap **📲 Install App** for quick Share → **Add to Home Screen** steps.
+- **Enhanced Landscape Tablet UI**: Optimized for iPads and Android tablets in landscape (`768px–1366px`) with a viewport-fitted split-screen Play Studio (visuals + controls alongside Pip's live coaching without vertical scrolling), 3-column level rows on the Worlds Map, safe-area inset support, and enlarged touch targets (`touch-action: manipulation`).
+
+---
+
 ## Project Structure
 
 ```text
 MathSpark/
-├── index.html   # Complete self-contained MathSpark web app (HTML, CSS, SVG visuals, audio, curriculum & AI connectors)
-└── README.md    # Documentation, curriculum guide, and local/online AI setup instructions
+├── index.html             # Complete MathSpark bilingual web app (HTML, CSS, SVG visuals, audio, curriculum & AI connectors)
+├── manifest.webmanifest   # Web App Manifest for installing MathSpark as a standalone app
+├── sw.js                  # Offline-capable Service Worker for PWA installation
+├── icons/                 # Colorful Pip app icons (512, maskable-512, 192, apple-touch-icon 180, favicon 32)
+└── README.md              # Documentation, curriculum guide, and local/online AI setup instructions
 ```
 
 ---

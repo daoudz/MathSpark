@@ -2,9 +2,16 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#219EBC" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MathSpark" />
   <title>MathSpark — Playful Level-by-Level AI Math Adventure for Kids</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FB8500'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23FFFDF7'/%3E%3Ccircle cx='24' cy='30' r='5' fill='%231E293B'/%3E%3Ccircle cx='40' cy='30' r='5' fill='%231E293B'/%3E%3Cpath d='M28 38 L32 44 L36 38 Z' fill='%23FB8500'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <meta name="description" content="A colorful, tactile bilingual (English & Arabic) web app for children to learn math level by level with visual manipulatives and an interactive AI tutor powered by local micro models or online AI models." />
   <style>
     * {
@@ -1331,6 +1338,267 @@
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .row-gap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hidden { display: none !important; }
+
+    /* Touch responsiveness for tablets & phones */
+    button, .counter-item, .choice-btn, .num-key, .level-tile {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    /* Settings & Install-as-App Card */
+    .install-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(33, 158, 188, 0.13), rgba(46, 196, 182, 0.16));
+      border: 2px solid rgba(33, 158, 188, 0.34);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .install-icon-preview {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(33, 158, 188, 0.25);
+      background: linear-gradient(135deg, #38BDF8, #2EC4B6);
+      display: grid;
+      place-items: center;
+    }
+
+    .install-icon-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .install-meta { flex: 1; min-width: 190px; }
+    .install-title { font-size: 1rem; font-weight: 900; margin-bottom: 2px; }
+    .install-desc { font-size: 0.82rem; color: var(--text-muted); font-weight: 700; }
+
+    .install-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #166534;
+      margin-bottom: 4px;
+    }
+
+    body.night-mode .install-badge {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86EFAC;
+    }
+
+    .install-guide {
+      margin-top: 10px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-soft);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    /* Safe-area support when installed as full-screen PWA on iPad/tablets */
+    .container {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-inline: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+    }
+
+    /* Compact brand & pills on mid-width screens so both EN & AR topbar stay on 1 crisp row at 1024px */
+    @media (max-width: 1160px) and (min-width: 768px) {
+      .brand-sub { display: none; }
+      .brand-logo { width: 34px; height: 34px; border-radius: 11px; }
+      .brand-title { font-size: 1.05rem; }
+      .topbar { padding: 6px 10px; gap: 6px; flex-wrap: nowrap; }
+      .nav-tab { padding: 5px 8px; font-size: 0.78rem; gap: 4px; }
+      .topbar-right { gap: 4px; flex-wrap: nowrap; }
+      .stat-pill { padding: 4px 8px; font-size: 0.78rem; }
+      .model-chip, .lang-btn { padding: 5px 8px; font-size: 0.76rem; }
+      .icon-btn { width: 31px; height: 31px; font-size: 0.9rem; }
+    }
+
+    /* ============================================================
+       ENHANCED TABLET LANDSCAPE MODE (iPad / Android Tablets)
+       Viewport-fitted split-screen Play Studio + 3-col Worlds Map
+       ============================================================ */
+    @media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+      .container {
+        max-width: 100%;
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-inline: max(18px, env(safe-area-inset-left), env(safe-area-inset-right));
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+      }
+
+      .topbar {
+        margin-bottom: 12px;
+        border-radius: 18px;
+        padding: 7px 14px;
+      }
+
+      /* Worlds Map: compact hero + crisp 3-column row per world */
+      .hero-card {
+        padding: 16px 22px;
+        margin-bottom: 16px;
+        border-radius: 24px;
+      }
+
+      .hero-mascot { width: 68px; height: 68px; }
+      .hero-title { font-size: 1.45rem; }
+      .hero-desc { font-size: 0.88rem; }
+
+      .worlds-stack { gap: 16px; }
+      .world-card { padding: 16px 18px; border-radius: 22px; }
+      .world-header { margin-bottom: 12px; }
+
+      .levels-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .level-tile {
+        padding: 14px;
+        min-height: 128px;
+      }
+
+      /* Play Quest Arena: Side-by-side full-height tablet studio without vertical scroll */
+      .arena-layout {
+        grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.92fr);
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .stage-card,
+      .tutor-card {
+        padding: 15px 16px;
+        border-radius: 24px;
+        min-height: calc(100dvh - 96px);
+      }
+
+      .stage-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .stage-header { margin-bottom: 10px; }
+      .level-banner-meta { margin-bottom: 10px; }
+
+      .problem-box {
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .problem-equation { font-size: clamp(1.9rem, 3.3vw, 2.5rem); }
+
+      .visual-stage {
+        margin-top: 10px;
+        padding: 10px 12px;
+        min-height: 82px;
+      }
+
+      /* Ergonomic kid-friendly touch targets */
+      .counter-item {
+        width: 38px;
+        height: 38px;
+        font-size: 1.35rem;
+      }
+
+      .choices-grid {
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .choice-btn {
+        min-height: 60px;
+        font-size: 1.48rem;
+        padding: 14px 12px;
+        border-radius: 18px;
+      }
+
+      .numpad {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .num-key {
+        min-height: 50px;
+        font-size: 1.24rem;
+        border-radius: 14px;
+      }
+
+      .answer-field {
+        font-size: 1.55rem;
+        padding: 8px 12px;
+      }
+
+      /* Pip Tutor side panel fills the exact tablet height cleanly */
+      .tutor-card {
+        gap: 10px;
+      }
+
+      .tutor-header { padding-bottom: 9px; }
+      .tutor-avatar { width: 44px; height: 44px; }
+
+      .quick-chip {
+        padding: 8px 11px;
+        font-size: 0.82rem;
+      }
+
+      .chat-log {
+        flex: 1;
+        min-height: 150px;
+        max-height: calc(100dvh - 305px);
+      }
+
+      .chat-input { padding: 11px 14px; font-size: 0.92rem; }
+    }
   </style>
 </head>
 <body>
@@ -1340,8 +1608,9 @@
     <div class="container">
       <header class="topbar">
         <div class="brand" id="brand-home">
-          <div class="brand-logo" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+          <div class="brand-logo" aria-hidden="true" style="padding:2px;">
+            <img src="icons/icon-192.png" alt="MathSpark" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none" style="display:none;">
               <circle cx="32" cy="34" r="22" fill="#FFFDF7"/>
               <circle cx="24" cy="30" r="6" fill="#1E293B"/>
               <circle cx="40" cy="30" r="6" fill="#1E293B"/>
@@ -1375,6 +1644,7 @@
           <button class="icon-btn active" id="toggle-sound" aria-label="Toggle Sound Effects">🔊</button>
           <button class="icon-btn" id="toggle-voice" aria-label="Toggle Read-Aloud Voice">🗣️</button>
           <button class="icon-btn" id="toggle-theme" aria-label="Toggle Theme">🌙</button>
+          <button class="icon-btn" id="open-settings" title="App Settings & Install App" aria-label="Settings">⚙️</button>
         </div>
       </header>
 
@@ -1506,7 +1776,10 @@
               <input type="checkbox" id="chk-unlock-all" style="width:18px;height:18px;accent-color:#219EBC;" />
               <span id="lbl-unlock-all-check">Unlock all 18 levels immediately (great for exploring any grade level)</span>
             </label>
-            <button class="btn-3d soft btn-sm" id="btn-reset-progress" type="button">🗑️ Reset Progress</button>
+            <div class="row-gap">
+              <button class="btn-3d sky btn-sm" id="btn-parent-install" type="button">📲 Install as App</button>
+              <button class="btn-3d soft btn-sm" id="btn-reset-progress" type="button">🗑️ Reset Progress</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1684,6 +1957,69 @@
     </div>
   </div>
 
+  <!-- APP SETTINGS & INSTALL MODAL -->
+  <div class="modal-backdrop" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-box" style="max-width:600px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="settings-title">⚙️ App Settings</h2>
+          <div id="settings-sub" style="font-size:0.84rem;color:var(--text-muted);font-weight:700;">
+            Install MathSpark as an app on your tablet or computer, and customize learning preferences.
+          </div>
+        </div>
+        <button class="icon-btn" id="close-settings" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Install as App Card -->
+      <div class="install-card" id="install-card">
+        <div class="install-icon-preview" aria-hidden="true">
+          <img src="icons/icon-192.png" alt="MathSpark App Icon" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;font-size:2rem;">🦉</span>
+        </div>
+        <div class="install-meta">
+          <span class="install-badge" id="install-status-badge">✨ Web App Ready</span>
+          <div class="install-title" id="install-title">Install MathSpark as an App</div>
+          <div class="install-desc" id="install-desc">Play full-screen on tablets, iPads, phones, or desktop — even offline!</div>
+        </div>
+        <button class="btn-3d btn-sm" id="btn-install-app" type="button">📲 Install App</button>
+        <div class="install-guide hidden" id="install-guide-box"></div>
+      </div>
+
+      <!-- Quick Settings Grid -->
+      <div class="settings-grid">
+        <div class="setting-row">
+          <span id="set-lbl-lang">🌐 Language</span>
+          <button class="btn-3d soft btn-sm" id="set-btn-lang" type="button">🌐 عربي</button>
+        </div>
+        <div class="setting-row">
+          <span id="set-lbl-theme">🎨 Theme</span>
+          <button class="btn-3d soft btn-sm" id="set-btn-theme" type="button">🌙 Night</button>
+        </div>
+        <div class="setting-row">
+          <span id="set-lbl-sound">🔊 Sound Effects</span>
+          <button class="btn-3d soft btn-sm" id="set-btn-sound" type="button">ON</button>
+        </div>
+        <div class="setting-row">
+          <span id="set-lbl-voice">🗣️ Read Aloud</span>
+          <button class="btn-3d soft btn-sm" id="set-btn-voice" type="button">OFF</button>
+        </div>
+        <div class="setting-row">
+          <span id="set-lbl-input">⌨️ Answer Mode</span>
+          <button class="btn-3d soft btn-sm" id="set-btn-input" type="button">Bubbles</button>
+        </div>
+        <div class="setting-row">
+          <span id="set-lbl-unlock">🔓 Free Explore</span>
+          <button class="btn-3d soft btn-sm" id="set-btn-unlock" type="button">OFF</button>
+        </div>
+      </div>
+
+      <div class="row-between" style="border-top:2px solid var(--border-soft);padding-top:14px;">
+        <button class="btn-3d berry btn-sm" id="set-btn-ai-hub" type="button">🤖 AI Model Hub</button>
+        <button class="btn-3d soft btn-sm" id="btn-close-settings" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const $ = (id) => document.getElementById(id);
     const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1850,7 +2186,32 @@
         webgpuReady: (m) => `✅ ${m} loaded locally in WebGPU! Click "Save & Activate".`,
         remPlaceholderQ: 'Quotient',
         remPlaceholderR: 'Remainder',
-        fallbackNote: (prov, msg) => `\n\n(Note: Couldn't reach ${prov} — ${msg}. Used Offline Tutor backup!)`
+        fallbackNote: (prov, msg) => `\n\n(Note: Couldn't reach ${prov} — ${msg}. Used Offline Tutor backup!)`,
+        settingsTitle: '⚙️ App Settings',
+        settingsSub: 'Install MathSpark as an app on your tablet or computer, and customize learning preferences.',
+        installTitle: 'Install MathSpark as an App',
+        installDesc: 'Play full-screen on iPads, tablets, phones, or desktop — even offline!',
+        installBtn: '📲 Install App',
+        installNowBtn: '📲 Install App Now',
+        installGuideBtn: '📲 How to Install',
+        installedBadge: '✅ Installed as App',
+        readyInstallBadge: '✨ Ready for 1-Tap Install',
+        pwaReadyBadge: '✨ Installable Web App',
+        installPromptDone: '🎉 MathSpark is installed! You can now open it straight from your home screen or apps menu.',
+        installGuideIOS: '<strong>On iPad / iPhone (Safari):</strong><br/>1. Tap the <strong>Share</strong> button (⬆️) at the top or bottom bar.<br/>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br/>3. Tap <strong>Add</strong> — MathSpark will launch full-screen with its colorful owl icon!',
+        installGuideDesktop: '<strong>On Chrome / Edge / Android Tablet:</strong><br/>1. Click the <strong>Install icon (⊕)</strong> in your browser address bar, or open the browser menu (⋮) → <strong>Install MathSpark</strong> / <strong>Add to Home Screen</strong>.<br/>2. Tap <strong>Install</strong> to launch MathSpark full-screen anytime!',
+        setLang: '🌐 Language',
+        setTheme: '🎨 Theme',
+        setSound: '🔊 Sound Effects',
+        setVoice: '🗣️ Read Aloud',
+        setInput: '⌨️ Answer Mode',
+        setUnlock: '🔓 Free Explore',
+        themeDay: '☀️ Day Sky',
+        themeNight: '🌙 Starlight',
+        onLabel: 'ON',
+        offLabel: 'OFF',
+        aiHubBtn: '🤖 AI Model Hub',
+        parentInstallBtn: '📲 Install as App'
       },
       ar: {
         pageTitle: 'ماث سبارك — مغامرة تعلم الرياضيات بالذكاء الاصطناعي للأطفال',
@@ -2001,7 +2362,32 @@
         webgpuReady: (m) => `✅ تم تحميل ${m} محلياً في المتصفح! اضغط "حفظ وتفعيل".`,
         remPlaceholderQ: 'الناتج',
         remPlaceholderR: 'الباقي',
-        fallbackNote: (prov, msg) => `\n\n(ملاحظة: تعذّر الوصول إلى ${prov} — ${msg}. تم استخدام المدرّب المدمج تلقائياً!)`
+        fallbackNote: (prov, msg) => `\n\n(ملاحظة: تعذّر الوصول إلى ${prov} — ${msg}. تم استخدام المدرّب المدمج تلقائياً!)`,
+        settingsTitle: '⚙️ إعدادات التطبيق',
+        settingsSub: 'ثبّت ماث سبارك كتطبيق على جهازك اللوحي أو الحاسوب وخصّص تجربة التعلّم.',
+        installTitle: 'تثبيت ماث سبارك كتطبيق',
+        installDesc: 'العب بملء الشاشة على الآيباد والتابلت والهاتف أو الحاسوب — حتى بدون إنترنت!',
+        installBtn: '📲 تثبيت التطبيق',
+        installNowBtn: '📲 ثبّت التطبيق الآن',
+        installGuideBtn: '📲 طريقة التثبيت',
+        installedBadge: '✅ مثبّت كتطبيق',
+        readyInstallBadge: '✨ جاهز للتثبيت بضغطة واحدة',
+        pwaReadyBadge: '✨ تطبيق ويب قابل للتثبيت',
+        installPromptDone: '🎉 تم تثبيت ماث سبارك بنجاح! يمكنك الآن فتحه مباشرةً من الشاشة الرئيسية.',
+        installGuideIOS: '<strong>على iPad / iPhone (متصفح Safari):</strong><br/>١. اضغط على زر <strong>المشاركة</strong> (⬆️) في شريط المتصفح.<br/>٢. مرّر للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.<br/>٣. اضغط <strong>إضافة</strong> — سيظهر بأيقونة البومة الملوّنة ويعمل بملء الشاشة!',
+        installGuideDesktop: '<strong>على Chrome / Edge / أجهزة أندرويد اللوحية:</strong><br/>١. اضغط على أيقونة <strong>التثبيت (⊕)</strong> في شريط العنوان، أو افتح قائمة المتصفح (⋮) ← <strong>تثبيت ماث سبارك</strong> / <strong>الإضافة إلى الشاشة الرئيسية</strong>.<br/>٢. اضغط <strong>تثبيت</strong> لتشغيل التطبيق بملء الشاشة في أي وقت!',
+        setLang: '🌐 اللغة',
+        setTheme: '🎨 المظهر',
+        setSound: '🔊 المؤثرات الصوتية',
+        setVoice: '🗣️ القراءة الصوتية',
+        setInput: '⌨️ طريقة الإجابة',
+        setUnlock: '🔓 فتح كل المستويات',
+        themeDay: '☀️ نهاري',
+        themeNight: '🌙 ليلي',
+        onLabel: 'مفعّل',
+        offLabel: 'متوقف',
+        aiHubBtn: '🤖 إعدادات الذكاء الاصطناعي',
+        parentInstallBtn: '📲 تثبيت كتطبيق'
       }
     };
 
@@ -3078,6 +3464,58 @@
       $('btn-complete-map').textContent = t('completeMap');
       $('btn-complete-replay').textContent = t('completeReplay');
       $('btn-complete-next').textContent = t('completeNext');
+
+      $('btn-parent-install').textContent = t('parentInstallBtn');
+      $('settings-title').textContent = t('settingsTitle');
+      $('settings-sub').textContent = t('settingsSub');
+      $('install-title').textContent = t('installTitle');
+      $('install-desc').textContent = t('installDesc');
+      $('set-lbl-lang').textContent = t('setLang');
+      $('set-lbl-theme').textContent = t('setTheme');
+      $('set-lbl-sound').textContent = t('setSound');
+      $('set-lbl-voice').textContent = t('setVoice');
+      $('set-lbl-input').textContent = t('setInput');
+      $('set-lbl-unlock').textContent = t('setUnlock');
+      $('set-btn-ai-hub').textContent = t('aiHubBtn');
+      $('btn-close-settings').textContent = t('closeBtn');
+      updateSettingsModalUI();
+    }
+
+    let deferredInstallPrompt = null;
+    let isAppInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    function isIOSDevice() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function updateSettingsModalUI() {
+      $('set-btn-lang').textContent = t('langSwitch');
+      $('set-btn-theme').textContent = state.nightMode ? t('themeDay') : t('themeNight');
+      $('set-btn-sound').textContent = state.soundOn ? t('onLabel') : t('offLabel');
+      $('set-btn-voice').textContent = state.voiceOn ? t('onLabel') : t('offLabel');
+      $('set-btn-input').textContent = state.inputMode === 'choices' ? t('modeChoices') : t('modeKeypad');
+      $('set-btn-unlock').textContent = state.unlockAll ? t('onLabel') : t('offLabel');
+
+      const badge = $('install-status-badge');
+      const btn = $('btn-install-app');
+      const guide = $('install-guide-box');
+      if (isAppInstalled) {
+        badge.textContent = t('installedBadge');
+        btn.classList.add('hidden');
+        guide.classList.remove('hidden');
+        guide.innerHTML = t('installPromptDone');
+      } else if (deferredInstallPrompt) {
+        badge.textContent = t('readyInstallBadge');
+        btn.classList.remove('hidden');
+        btn.textContent = t('installNowBtn');
+      } else {
+        badge.textContent = t('pwaReadyBadge');
+        btn.classList.remove('hidden');
+        btn.textContent = t('installBtn');
+      }
+      if (!isAppInstalled && !guide.classList.contains('hidden')) {
+        guide.innerHTML = isIOSDevice() ? t('installGuideIOS') : t('installGuideDesktop');
+      }
     }
 
     function updateHeader() {
@@ -3118,6 +3556,15 @@
         const storyEl = $('problem-story');
         if (p.story) { storyEl.textContent = loc(p.story); storyEl.classList.remove('hidden'); }
         renderVisualManipulative(p);
+        const log = $('chat-log');
+        if (log && log.children.length === 1 && log.children[0].classList.contains('tutor')) {
+          log.innerHTML = '';
+          addChatMessage(
+            'tutor',
+            state.weakPracticeMode ? t('welcomeWeak', loc(BRANCH_META[getWeakestBranch()].label)) : t('welcomeLevel', lvl.id, loc(lvl.name)),
+            getProviderLabel()
+          );
+        }
       }
       if ($('modal-ai-hub').classList.contains('open')) checkChromeAISupport();
     }
@@ -3545,7 +3992,7 @@
       document.addEventListener('keydown', (e) => {
         if (!$('view-play').classList.contains('active')) return;
         if (document.activeElement === $('chat-input')) return;
-        if ($('modal-ai-hub').classList.contains('open') || $('modal-complete').classList.contains('open')) return;
+        if ($('modal-ai-hub').classList.contains('open') || $('modal-complete').classList.contains('open') || $('modal-settings').classList.contains('open')) return;
         if (e.key === 'Enter') {
           if (state.answeredCurrent) advanceQuest();
           else if (state.inputMode === 'keypad') evaluateAnswer(readKeypadAnswer());
@@ -3620,7 +4067,94 @@
       $('btn-complete-replay').addEventListener('click', () => { $('modal-complete').classList.remove('open'); startLevel(state.currentLevelId, state.weakPracticeMode); });
       $('btn-complete-next').addEventListener('click', () => { $('modal-complete').classList.remove('open'); startLevel(Math.min(18, state.currentLevelId + 1)); });
 
-      $('chk-unlock-all').addEventListener('change', (e) => { state.unlockAll = e.target.checked; saveState(); updateHeader(); renderWorldsMap(); });
+      // Settings Modal & Install-as-App Flow
+      const openSettingsModal = () => {
+        $('install-guide-box').classList.add('hidden');
+        updateSettingsModalUI();
+        $('modal-settings').classList.add('open');
+      };
+      $('open-settings').addEventListener('click', openSettingsModal);
+      $('btn-parent-install').addEventListener('click', openSettingsModal);
+      $('close-settings').addEventListener('click', () => $('modal-settings').classList.remove('open'));
+      $('btn-close-settings').addEventListener('click', () => $('modal-settings').classList.remove('open'));
+      $('set-btn-ai-hub').addEventListener('click', () => {
+        $('modal-settings').classList.remove('open');
+        openAIHub();
+      });
+
+      $('set-btn-lang').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ar' : 'en';
+        saveState();
+        refreshAllViewsForLanguage();
+        playTone('tap');
+      });
+      $('set-btn-theme').addEventListener('click', () => {
+        state.nightMode = !state.nightMode;
+        saveState();
+        updateHeader();
+        updateSettingsModalUI();
+      });
+      $('set-btn-sound').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        updateHeader();
+        updateSettingsModalUI();
+        if (state.soundOn) playTone('tap');
+      });
+      $('set-btn-voice').addEventListener('click', () => {
+        state.voiceOn = !state.voiceOn;
+        saveState();
+        updateHeader();
+        updateSettingsModalUI();
+        if (state.voiceOn) speakText(t('voiceOnMsg'));
+      });
+      $('set-btn-input').addEventListener('click', () => {
+        state.inputMode = state.inputMode === 'choices' ? 'keypad' : 'choices';
+        saveState();
+        applyInputModeUI();
+        updateSettingsModalUI();
+      });
+      $('set-btn-unlock').addEventListener('click', () => {
+        state.unlockAll = !state.unlockAll;
+        saveState();
+        updateHeader();
+        renderWorldsMap();
+        updateSettingsModalUI();
+        playTone('tap');
+      });
+
+      $('btn-install-app').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            isAppInstalled = true;
+            deferredInstallPrompt = null;
+            playTone('celebrate');
+            launchConfetti(60);
+          }
+          updateSettingsModalUI();
+          return;
+        }
+        const guide = $('install-guide-box');
+        guide.innerHTML = isIOSDevice() ? t('installGuideIOS') : t('installGuideDesktop');
+        guide.classList.toggle('hidden');
+        playTone('tap');
+      });
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateSettingsModalUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        isAppInstalled = true;
+        deferredInstallPrompt = null;
+        updateSettingsModalUI();
+      });
+
+      $('chk-unlock-all').addEventListener('change', (e) => { state.unlockAll = e.target.checked; saveState(); updateHeader(); renderWorldsMap(); updateSettingsModalUI(); });
       $('btn-reset-progress').addEventListener('click', () => {
         if (!confirm(t('resetConfirm'))) return;
         const keepAI = { ...state.ai }, keepLang = state.lang;
@@ -3629,6 +4163,12 @@
         state.lang = keepLang;
         saveState();
         refreshAllViewsForLanguage();
+      });
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
